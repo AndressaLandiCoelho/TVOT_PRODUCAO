@@ -1,0 +1,11 @@
+/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */
+/* 𓆟 Define os estilos SCSS de responsive, organizando a apresentação visual dessa parte da interface. 𓆟 */
+@media (max-width: 800px) {
+  .login {
+    height: auto;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+}
+/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */

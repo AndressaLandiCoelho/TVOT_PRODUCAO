@@ -1,0 +1,15 @@
+/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */
+/* 𓆟 Define os estilos SCSS de typography, organizando a apresentação visual dessa parte da interface. 𓆟 */
+.main .summary-card > strong { font-size: 20px; }
+.main .calendar-day-popover .calendar-popover-title { font-size: 12px; }
+.main app-calendar .cal-head strong { font-size: 14px; }
+.main app-calendar .day .num { font-size: 11px; }
+.main app-calendar .day-event, .main app-calendar .day-more { font-size: 10px; }
+.main .modal-head { font-size: 12px; }
+.main :is(.add-content-subtitle, .add-content-count, .add-content-info strong, .add-content-status) { font-size: 11px; }
+
+@media (max-width: 800px) {
+  .sidebar-resize-handle { display: none; }
+}
+
+/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */

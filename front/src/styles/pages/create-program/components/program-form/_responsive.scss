@@ -1,0 +1,15 @@
+/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */
+/* 𓆟 Define os estilos SCSS de responsive, organizando a apresentação visual dessa parte da interface. 𓆟 */
+@media (max-width: 650px) {
+  .program-summary { padding: 14px 16px; }
+  .program-create-card { padding: 15px; }
+  .program-library-search { width: 100%; }
+  .program-available-item { gap: 8px; }
+  .program-added-label { display: none; }
+  .program-create-footer { position: sticky; bottom: 56px; z-index: 4; justify-content: stretch; padding: 12px 0; background: var(--bg); }
+  .program-create-copyright { display: none; }
+  .program-create-actions { width: 100%; }
+  .program-create-actions > * { flex: 1; }
+}
+
+/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */

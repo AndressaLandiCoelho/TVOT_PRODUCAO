@@ -1,0 +1,10 @@
+/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */
+/* 𓆟 Define os estilos SCSS de entry-picker, organizando a apresentação visual dessa parte da interface. 𓆟 */
+.main app-programs .entry-option { display: flex; align-items: stretch; flex-direction: column; gap: 9px; padding: 10px 12px; }
+.main app-programs .entry-option-content { display: flex; min-width: 0; align-items: center; gap: 11px; cursor: pointer; }
+.main app-programs .entry-option-content > input { width: 16px; height: 16px; flex: none; accent-color: var(--blue); }
+.main app-programs .entry-option-content > span:last-child { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
+.main app-programs .entry-option-content strong { overflow: hidden; font-size: 12px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.main app-programs .entry-option-content small { font-size: 10px; }
+
+/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */

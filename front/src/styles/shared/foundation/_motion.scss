@@ -1,0 +1,9 @@
+/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */
+/* 𓆟 Define os estilos SCSS de motion, organizando a apresentação visual dessa parte da interface. 𓆟 */
+@media (prefers-reduced-motion: reduce) {
+  .program-progress-track i,
+  .program-preview-item,
+  .day-post-window { transition: none; }
+}
+
+/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */

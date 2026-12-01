@@ -1,0 +1,12 @@
+/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */
+/* 𓆟 Define os estilos SCSS de media-thumb, organizando a apresentação visual dessa parte da interface. 𓆟 */
+.media-thumb {
+  display: block;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  border-radius: 5px;
+  background: #edf0f6;
+}
+.media-thumb app-secure-media { display: block; width: 100%; height: 100%; }
+/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */

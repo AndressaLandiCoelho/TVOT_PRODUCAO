@@ -1,0 +1,191 @@
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Define os modelos, enums e relacoes persistidos no banco de dados.
+// ☆ ★ ✮ Esquema do banco. Regra do projeto: IDs e contadores sempre Int (nunca BigInt). ☆ ★ ✮
+// ☆ ★ ✮ Tamanho de arquivo máximo = 300 MB = 314.572.800 bytes, que cabe em Int (máx. ~2,1 bilhões). ☆ ★ ✮
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+}
+
+enum PublicationType {
+  IMAGE
+  VIDEO
+  LINK
+  MESSAGE
+}
+
+enum PublicationStatus {
+  DRAFT
+  READY
+}
+
+model User {
+  id              Int           @id @default(autoincrement())
+  name            String        @db.VarChar(120)
+  email           String        @unique @db.VarChar(190)
+  passwordHash    String        @db.VarChar(100)
+  active          Boolean       @default(true)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  roles           UserRole[]
+  publications    Publication[]
+  programs        Program[]
+
+  @@index([name, id])
+  @@map("users")
+}
+
+model AdminMutationLock {
+  id Int @id
+
+  @@map("admin_mutation_locks")
+}
+
+// ☆ ★ ✮ Um usuário pode ter vários papéis (ADMIN e EDITOR ao mesmo tempo). ☆ ★ ✮
+model UserRole {
+  userId Int
+  role   Role
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, role])
+  @@map("user_roles")
+}
+
+// Metadados da mídia; os bytes ficam em MEDIA_ROOT fora do banco.
+enum MediaStatus {
+  PENDING
+  READY
+  DELETE_REQUESTED
+  DELETING
+  DELETED
+}
+
+model MediaFile {
+  id           Int         @id @default(autoincrement())
+  mimeType     String      @db.VarChar(100)
+  originalName String      @db.VarChar(255)
+  sizeBytes    Int
+  status       MediaStatus @default(PENDING)
+  createdAt    DateTime    @default(now())
+  publication  Publication?
+
+  @@index([status, createdAt])
+  @@map("media_files")
+}
+
+model Publication {
+  id                      Int               @id @default(autoincrement())
+  title                   String            @db.VarChar(150)
+  // ☆ ★ ✮ MESSAGE: até 900 caracteres, aproximadamente um minuto de leitura. ☆ ★ ✮
+  content                 String?           @db.VarChar(900)
+  type                    PublicationType
+  status                  PublicationStatus @default(DRAFT)
+  linkUrl                 String?           @db.VarChar(2048)
+  // ☆ ★ ✮ IMAGE/LINK: duração de exibição. VIDEO: limite personalizado (opcional). ☆ ★ ✮
+  // ☆ ★ ✮ MESSAGE: usa content e não tem duração própria. ☆ ★ ✮
+  displaySeconds          Int?
+  // ☆ ★ ✮ Só para VIDEO: duração original informada no upload. ☆ ★ ✮
+  originalDurationSeconds Int?
+  mediaFileId             Int?              @unique
+  createdById             Int
+  createdAt               DateTime          @default(now())
+  updatedAt               DateTime          @updatedAt
+  mediaFile               MediaFile?        @relation(fields: [mediaFileId], references: [id], onDelete: Restrict)
+  createdBy               User              @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  entries                 ScheduleEntry[]
+  programEntries          ProgramPublication[]
+
+  @@index([createdAt, id])
+  @@index([status, createdAt, id])
+  @@index([type, createdAt, id])
+  @@map("publications")
+}
+
+// ☆ ★ ✮ Janela de horário guardada como minutos desde 00:00 (0..1440) em colunas Int. ☆ ★ ✮
+model ScheduleEntry {
+  id            Int         @id @default(autoincrement())
+  publicationId Int
+  programId     Int?
+  date          DateTime    @db.Date
+  startMinute   Int
+  endMinute     Int
+  // ☆ ★ ✮ Duração prevista para a participação no calendário, em segundos. ☆ ★ ✮
+  turnSeconds   Int
+  createdById   Int?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  publication   Publication @relation(fields: [publicationId], references: [id], onDelete: Restrict)
+  program       Program?    @relation(fields: [programId], references: [id], onDelete: Restrict)
+
+  @@index([publicationId, date])
+  @@index([programId, date])
+  @@index([programId, publicationId, date])
+  @@index([date, startMinute])
+  @@map("schedule_entries")
+}
+
+model ScheduleEntryHistory {
+  id                 Int               @id @default(autoincrement())
+  scheduleEntryId    Int
+  publicationId      Int
+  publicationTitle   String            @db.VarChar(150)
+  publicationType    PublicationType
+  publicationStatus  PublicationStatus
+  authorId           Int
+  authorName         String            @db.VarChar(120)
+  authorEmail        String            @db.VarChar(190)
+  programId          Int?
+  programName        String?           @db.VarChar(120)
+  channelId          Int?
+  channelName        String?       @db.VarChar(100)
+  date               DateTime          @db.Date
+  startMinute        Int
+  endMinute          Int
+  turnSeconds        Int
+  archivedAt         DateTime          @default(now())
+
+  @@index([date])
+  @@index([publicationId, date])
+  @@map("schedule_entry_history")
+}
+
+model Program {
+  id          Int                  @id @default(autoincrement())
+  name        String               @unique @db.VarChar(120)
+  active      Boolean              @default(true)
+  // ☆ ★ ✮ SHA-256 (hex) do link público desta programação. O token em si nunca é guardado. ☆ ★ ✮
+  playerTokenHash String?         @unique @db.Char(64)
+  createdById Int
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+  createdBy   User                 @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  entries     ProgramPublication[]
+  scheduleEntries ScheduleEntry[]
+
+  @@map("programs")
+}
+
+model ProgramPublication {
+  id            Int         @id @default(autoincrement())
+  programId     Int
+  publicationId Int
+  position      Int
+  program       Program     @relation(fields: [programId], references: [id], onDelete: Cascade)
+  publication   Publication @relation(fields: [publicationId], references: [id], onDelete: Restrict)
+
+  @@unique([programId, position])
+  @@index([programId])
+  @@index([publicationId])
+  @@map("program_publications")
+}
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

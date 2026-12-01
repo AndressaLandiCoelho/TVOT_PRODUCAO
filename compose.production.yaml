@@ -1,0 +1,51 @@
+name: tvot-production
+
+services:
+  api:
+    build:
+      context: ./back
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - ./back/.env
+    environment:
+      NODE_ENV: production
+      PORT: 3010
+      MEDIA_ROOT: /app/storage/media
+      MEDIA_STORAGE_DRIVER: s3
+      AWS_REGION: ${AWS_REGION:?Configure AWS_REGION in back/.env}
+      S3_MEDIA_BUCKET: ${S3_MEDIA_BUCKET:?Configure S3_MEDIA_BUCKET in back/.env}
+      S3_MEDIA_PREFIX: ${S3_MEDIA_PREFIX:-media}
+    command: ["node", "dist/main"]
+    ports:
+      - "127.0.0.1:3010:3010"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "require('http').get('http://127.0.0.1:3010/api/openapi.json', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  frontend:
+    build:
+      context: ./front
+      dockerfile: Dockerfile
+      args:
+        API_URL: ${PUBLIC_API_BASE_URL:?Configure PUBLIC_API_BASE_URL in back/.env}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4010:80"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"

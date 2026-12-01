@@ -1,0 +1,33 @@
+/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */
+/* 𓆟 Define os estilos SCSS de schedule-fields, organizando a apresentação visual dessa parte da interface. 𓆟 */
+.calendar-schedule-time {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+  color: #697386;
+  font-size: 11px;
+}
+.calendar-schedule-time .input,
+.calendar-schedule-date {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 9px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: #fff;
+  color: #263650;
+  font-size: 12px;
+}
+
+@media (max-width: 650px) {
+  .calendar-schedule-time { font-size: 10px; }
+  .calendar-schedule-time .input,
+  .calendar-schedule-date { min-height: 34px; padding: 6px; font-size: 11px; }
+}
+/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */

@@ -1,0 +1,147 @@
+/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */
+/* 𓆟 Define os estilos SCSS de player, organizando a apresentação visual dessa parte da interface. 𓆟 */
+/* ---------- player de TV ---------- */
+.player { position: fixed; inset: 0; display: flex; flex-direction: column; background: #000; color: #fff; overflow: hidden;
+  img, video, iframe { width: 100%; height: 100%; border: 0; object-fit: contain; background: #000; display: block; } }
+.player-fullscreen {
+  position: absolute;
+  z-index: 4;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid rgba(255, 255, 255, .24);
+  border-radius: var(--radius-control);
+  color: #fff;
+  background: rgba(15, 20, 33, .72);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+.player-fullscreen:hover { background: rgba(36, 48, 73, .9); }
+.player-fullscreen:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.player-fullscreen-error {
+  position: absolute;
+  z-index: 4;
+  top: max(60px, calc(env(safe-area-inset-top) + 44px));
+  right: max(16px, env(safe-area-inset-right));
+  max-width: min(360px, calc(100vw - 32px));
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: var(--radius-control);
+  color: #fff;
+  background: rgba(115, 34, 34, .88);
+  font-size: 11px;
+}
+.player-stage { position: absolute; inset: 0; min-height: 0; overflow: hidden; }
+.player-stage--idle {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 38% 58% at 48% 42%, rgba(255, 195, 139, .88), rgba(247, 185, 133, .48) 44%, transparent 82%),
+    radial-gradient(ellipse 42% 62% at 88% 80%, rgba(183, 142, 194, .58), transparent 82%),
+    linear-gradient(120deg, #2c568e, #4779ad 52%, #315c98);
+}
+.player-stage--idle::before {
+  position: absolute;
+  z-index: 0;
+  inset: -10%;
+  background: radial-gradient(ellipse 42% 64% at 48% 52%, rgba(137, 190, 255, .5) 0%, rgba(165, 207, 255, .3) 45%, transparent 82%);
+  content: "";
+  filter: blur(72px) saturate(62%);
+  animation: player-idle-blue-drift 12s ease-in-out infinite alternate;
+}
+.player-stage--idle::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: radial-gradient(ellipse 38% 54% at 24% 40%, rgba(255, 177, 193, .4), transparent 78%);
+  content: "";
+  filter: blur(88px) saturate(48%);
+  animation: player-idle-cloud-drift 13s ease-in-out infinite alternate, player-idle-pastel-cycle 19s linear infinite;
+}
+.player-stage--idle > .player-idle { position: absolute; z-index: 2; inset: 0; display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; isolation: isolate; }
+.player-stage--idle > .player-idle::before,
+.player-stage--idle > .player-idle::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  filter: blur(84px) saturate(48%);
+  animation: player-idle-cloud-drift 15s ease-in-out infinite alternate, player-idle-pastel-cycle 21s linear infinite;
+}
+.player-stage--idle > .player-idle::before {
+  background: radial-gradient(ellipse 32% 48% at 76% 32%, rgba(255, 190, 138, .5), transparent 78%);
+  animation-delay: -8s, -18s;
+}
+.player-stage--idle > .player-idle::after {
+  background: radial-gradient(ellipse 34% 50% at 68% 78%, rgba(164, 226, 205, .34), transparent 80%);
+  animation: player-idle-cloud-drift-alt 17s ease-in-out infinite alternate, player-idle-pastel-cycle 21s linear infinite;
+  animation-delay: -16s, -30s;
+}
+@keyframes player-idle-blue-drift {
+  from { transform: translate(-7vw, -2vh) scale(.9); }
+  to { transform: translate(8vw, 4vh) scale(1.12); }
+}
+@keyframes player-idle-cloud-drift {
+  from { transform: translate(-8vw, -3vh) scale(.88); }
+  to { transform: translate(9vw, 5vh) scale(1.12); }
+}
+@keyframes player-idle-cloud-drift-alt {
+  from { transform: translate(7vw, 5vh) scale(1.12); }
+  to { transform: translate(-9vw, -4vh) scale(.9); }
+}
+@keyframes player-idle-gentle-drift {
+  from { transform: translate(-3vw, -1.5vh) scale(.96); }
+  to { transform: translate(3vw, 1.5vh) scale(1.04); }
+}
+@keyframes player-idle-pastel-cycle {
+  from { filter: blur(84px) saturate(48%) hue-rotate(0deg); }
+  to { filter: blur(84px) saturate(48%) hue-rotate(360deg); }
+}
+.player-stage > img, .player-stage > video, .player-stage > iframe { position: absolute; inset: 0; }
+.player-image-enter { z-index: 2; will-change: opacity, transform; animation: player-image-in 1400ms cubic-bezier(.45, 0, .55, 1) both; }
+.player-image-leave { z-index: 1; will-change: opacity, transform; animation: player-image-out 1400ms cubic-bezier(.45, 0, .55, 1) both; }
+@keyframes player-image-in { from { opacity: 0; transform: scale(1.025); } to { opacity: 1; transform: scale(1); } }
+@keyframes player-image-out { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.012); } }
+.player-idle { height: 100%; display: flex; flex-direction: column; gap: 16px; align-items: center; justify-content: center; }
+.player > app-message-band { position: absolute; z-index: 3; right: clamp(16px, 3vw, 56px); bottom: clamp(16px, 3vh, 32px); left: clamp(16px, 3vw, 56px); width: auto; height: clamp(130px, 20vh, 240px); }
+.player > app-message-band.clock-only { right: auto; width: clamp(88px, 9vw, 136px); height: clamp(88px, 9vw, 136px); }
+
+.player > app-message-band.player-clock-fixed {
+  right: auto;
+  bottom: clamp(16px, 3vh, 32px);
+  left: clamp(16px, 3vw, 56px);
+}
+
+@media (max-width: 600px) {
+  .player-status { max-width: calc(100vw - 88px); padding: 8px 10px; }
+  .player-status > strong { font-size: 12px; }
+  .player-fullscreen { right: max(12px, env(safe-area-inset-right)); padding: 7px; }
+  .player-fullscreen span { display: none; }
+  .player > app-message-band {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: max(12px, env(safe-area-inset-left));
+    height: clamp(120px, 22vh, 176px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-stage--idle::before { animation: player-idle-gentle-drift 72s ease-in-out infinite alternate; }
+  .player-stage--idle::after,
+  .player-stage--idle > .player-idle::before,
+  .player-stage--idle > .player-idle::after {
+    animation-name: player-idle-pastel-cycle, player-idle-gentle-drift;
+    animation-duration: 72s, 72s;
+    animation-timing-function: linear, ease-in-out;
+    animation-iteration-count: infinite, infinite;
+    animation-direction: normal, alternate;
+  }
+}
+/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */

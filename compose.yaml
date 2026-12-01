@@ -1,0 +1,64 @@
+name: tvot-local
+
+# Local development only. Production runs the API on ECS Fargate, with RDS and S3.
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    command:
+      - --max_allowed_packet=67108864
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-tvot}
+    ports:
+      - "127.0.0.1:${MYSQL_PORT:-3307}:3306"
+    volumes:
+      - tvot_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$${MYSQL_ROOT_PASSWORD}\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  api:
+    build:
+      context: ./back
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - ./back/.env
+    command: ["sh", "-c", "npx prisma migrate deploy && node dist/main"]
+    environment:
+      DATABASE_URL: mysql://root:${MYSQL_ROOT_PASSWORD:-root}@mysql:3306/${MYSQL_DATABASE:-tvot}
+      JWT_SECRET: ${JWT_SECRET:?Configure JWT_SECRET no arquivo .env}
+      PORT: 3010
+      NODE_ENV: development
+      MEDIA_ROOT: /app/storage/media
+      MEDIA_STORAGE_DRIVER: ${MEDIA_STORAGE_DRIVER:-local}
+      AWS_REGION: ${AWS_REGION:-}
+      S3_MEDIA_BUCKET: ${S3_MEDIA_BUCKET:-}
+      S3_MEDIA_PREFIX: ${S3_MEDIA_PREFIX:-media}
+      PUBLIC_API_BASE_URL: ${PUBLIC_API_BASE_URL:-http://localhost:3010}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:4010}
+    ports:
+      - "127.0.0.1:${API_PORT:-3010}:3010"
+    volumes:
+      - tvot_media:/app/storage/media
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "require('http').get('http://127.0.0.1:3010/api/openapi.json', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+volumes:
+  tvot_data:
+  tvot_media:

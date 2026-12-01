@@ -1,0 +1,19 @@
+/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */
+/* 𓆟 Define os estilos SCSS de calendar-dialog, organizando a apresentação visual dessa parte da interface. 𓆟 */
+app-modal.calendar-modal .modal {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(27, 44, 83, .18);
+  color: #303849;
+}
+app-modal.calendar-modal .modal-head {
+  border-bottom-color: var(--border-subtle);
+  background: #fff;
+}
+app-modal.calendar-modal .modal-body { background: #fff; }
+app-modal.calendar-modal .modal-head strong { color: #303849; }
+app-modal.calendar-modal .modal-heading small { color: #697386; }
+app-modal.calendar-modal .modal-head .icon-btn { color: #788296; }
+
+/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */
