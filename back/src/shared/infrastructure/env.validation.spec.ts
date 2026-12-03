@@ -36,4 +36,25 @@ describe('validateEnv media storage settings', () => {
     expect(() => validateEnv({ ...requiredConfig, MEDIA_STORAGE_DRIVER: 'unknown' }))
       .toThrow('MEDIA_STORAGE_DRIVER deve ser "local" ou "s3".');
   });
+
+  it('accepts a secure OTHub API URL and rejects insecure production URLs', () => {
+    expect(validateEnv({
+      ...requiredConfig,
+      NODE_ENV: 'production',
+      OTHUB_API_URL: 'https://hub.example.com/api',
+      OTHUB_APPLICATION_NAME: 'TVOT',
+    }).OTHUB_API_URL).toBe('https://hub.example.com/api');
+
+    expect(() => validateEnv({
+      ...requiredConfig,
+      NODE_ENV: 'production',
+      OTHUB_API_URL: 'http://hub.example.com',
+      OTHUB_APPLICATION_NAME: 'TVOT',
+    })).toThrow('OTHUB_API_URL deve usar HTTPS em produção.');
+    expect(() => validateEnv({
+      ...requiredConfig,
+      NODE_ENV: 'production',
+      OTHUB_API_URL: 'https://hub.example.com',
+    })).toThrow('OTHUB_API_URL e OTHUB_APPLICATION_NAME são obrigatórias em produção.');
+  });
 });

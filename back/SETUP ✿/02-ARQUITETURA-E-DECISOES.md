@@ -70,14 +70,15 @@ com agendamento ativo no horário atual.
 - Fuso: `America/Sao_Paulo`. A data/hora do negócio é calculada a partir de instantes UTC.
 
 ## 5. Segurança aplicada
-- Todas as rotas exigem JWT, exceto as marcadas `@Public()` (login e player) — **seguro por padrão  ne kk**.
+- Todas as rotas exigem JWT, exceto as marcadas `@Public()` (login e player). A API aceita tokens locais do TVOT e tokens do OTHUB com assinatura, `APP_NAME` e UUID de usuário previamente vinculados.
+- As permissões de uma sessão OTHUB são carregadas dos papéis locais do usuário TVOT associado; o papel declarado no token OTHUB não concede permissões no TVOT.
 - Senhas com bcrypt; política mínima (8–72 caracteres, letras e números).
 - Login com limite de 5 tentativas/min por IP; mensagem de erro única (não revela se o e-mail existe).
 - Token do player: 256 bits aleatórios, só o hash é guardado, aparece uma única vez; token inválido/revogado → 404 genérico.
 - DTOs com `whitelist` + `forbidNonWhitelisted`; SQL sempre parametrizado (Prisma e `$queryRaw` com template).
 - Arquivos validados por assinatura; limite de 300 MB; nome do arquivo sanitizado.
 - Erros inesperados: log interno com stack, resposta genérica ao cliente.
-- `JWT_SECRET` e `DATABASE_URL` validados no start; `.env` fora do Git.
+- `JWT_SECRET`, `OTHUB_JWT_SECRET_KEY`, `OTHUB_APP_NAME` e `DATABASE_URL` validados no start; `.env` fora do Git. A chave OTHUB é configurada separadamente da chave local do TVOT.
 
 **Limitações conscientes (bom assunto de estudo dps):** o JWT carrega os papéis (mudança de papel só vale no próximo login/expiração, 1 h); o token do player aparece na URL (logs de proxy); upload em memória (300 MB por requisição consome RAM); armazenar arquivos grandes no MySQL pesa em backup/replicação.
 

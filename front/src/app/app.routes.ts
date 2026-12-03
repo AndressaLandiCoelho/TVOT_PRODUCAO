@@ -9,6 +9,10 @@ export const routes: Routes = [
     loadComponent: () => import('@presentation/pages/login.page').then(module => module.LoginPage),
   },
   {
+    path: 'sso/callback',
+    loadComponent: () => import('@presentation/pages/othub-callback.page').then(module => module.OthubCallbackPage),
+  },
+  {
     path: 'player/:token',
     loadComponent: () => import('@presentation/pages/player.page').then(module => module.PlayerPage),
   },

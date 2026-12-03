@@ -29,9 +29,8 @@ const accessTokenFrom = (response: unknown): string => {
 export class HttpAuthRepository extends AuthRepository {
   private http = inject(HttpClient);
 
-  // 𓆟 Autentica as credenciais informadas e inicia uma sessão. 𓆟
-  login(email: string, password: string): Observable<string> {
-    return this.http.post<unknown>(api('/auth/login'), { email, password }).pipe(map(accessTokenFrom));
+  loginWithOthub(hubToken: string): Observable<string> {
+    return this.http.post<unknown>(api('/auth/othub/session'), { hubToken }).pipe(map(accessTokenFrom));
   }
 
   // 𓆟 Atualiza senha. 𓆟

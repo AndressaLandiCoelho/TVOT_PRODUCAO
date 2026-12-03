@@ -75,7 +75,7 @@ cp .env.example .env          # ☆ ★ ✮ No PowerShell, use: Copy-Item .env.e
 # ☆ ★ ✮ Pra criar um segredo, rode: node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))" ☆ ★ ✮
 
 # ☆ ★ ✮ subir apenas o MySQL definido no compose.yaml da raiz ☆ ★ ✮
-docker compose --env-file .env -f ../compose.yaml up -d mysql
+docker compose --env-file .env -f compose.yaml up -d mysql
 # ☆ ★ ✮ Na primeira vez, acompanhe os logs do MySQL ☆ ★ ✮
 # docker compose --env-file .env -f ../compose.yaml logs -f mysql
 

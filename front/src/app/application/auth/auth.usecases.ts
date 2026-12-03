@@ -7,14 +7,13 @@ import { User } from '@domain/user/user.entity';
 import { UserRepository } from '@domain/user/user.repository';
 
 @Injectable({ providedIn: 'root' })
-export class LoginUseCase {
+export class LoginWithOthubUseCase {
   private auth = inject(AuthRepository);
   private session = inject(SessionStore);
   private users = inject(UserRepository);
 
-  // 𓆟 Executa o caso de uso que autentica o usuário e inicia sua sessão. 𓆟
-  execute(email: string, password: string): Observable<User> {
-    return this.auth.login(email.trim(), password).pipe(
+  execute(hubToken: string): Observable<User> {
+    return this.auth.loginWithOthub(hubToken).pipe(
       tap(token => this.session.setToken(token)),
       switchMap(() => this.users.me()),
     );

@@ -12,7 +12,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const session = inject(SessionStore);
   const router = inject(Router);
   const isApi = req.url.startsWith(environment.apiUrl);
-  const isPublic = req.url.includes('/player/') || req.url.endsWith('/auth/login');
+  const isPublic = req.url.includes('/player/')
+    || req.url.endsWith('/auth/othub/session');
   const token = session.getToken();
 
   let authReq = req;

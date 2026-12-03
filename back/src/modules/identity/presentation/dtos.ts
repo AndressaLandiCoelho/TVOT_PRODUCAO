@@ -8,9 +8,14 @@ import { MAX_USER_NAME_LENGTH, MIN_USER_NAME_LENGTH } from '../domain/user.entit
 
 const ROLE_VALUES = Object.values(Role);
 
+/** Retained temporarily so the currently deployed frontend remains compatible during rollout. */
 export class LoginDto {
   @IsEmail() @MaxLength(MAX_EMAIL_LENGTH) email: string;
   @IsString() @MaxLength(MAX_PASSWORD_LENGTH) password: string;
+}
+
+export class OthubLoginDto {
+  @IsString() @MinLength(1) @MaxLength(8192) hubToken: string;
 }
 
 export class ChangeOwnPasswordDto {

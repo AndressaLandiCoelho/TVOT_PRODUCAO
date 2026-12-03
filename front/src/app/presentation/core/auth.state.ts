@@ -4,14 +4,14 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable, catchError, map, of, tap } from 'rxjs';
-import { LoginUseCase, LogoutUseCase, GetCurrentUserUseCase } from '@application/auth/auth.usecases';
+import { LoginWithOthubUseCase, LogoutUseCase, GetCurrentUserUseCase } from '@application/auth/auth.usecases';
 import { ProgramPlayerTokenStore, SessionStore } from '@domain/auth/auth.repository';
 import { User, isAdmin } from '@domain/user/user.entity';
 
 /** Estado de sessão da UI. Orquestra os casos de uso; não conhece HTTP. */
 @Injectable({ providedIn: 'root' })
 export class AuthState {
-  private loginUC = inject(LoginUseCase);
+  private loginWithOthubUC = inject(LoginWithOthubUseCase);
   private logoutUC = inject(LogoutUseCase);
   private meUC = inject(GetCurrentUserUseCase);
   private store = inject(SessionStore);
@@ -22,9 +22,8 @@ export class AuthState {
   readonly isAdmin = computed(() => isAdmin(this.user()));
   readonly restoreError = signal('');
 
-  // 𓆟 Autentica as credenciais informadas e inicia uma sessão. 𓆟
-  login(email: string, password: string): Observable<User> {
-    return this.loginUC.execute(email, password).pipe(tap(u => this.setUser(u)));
+  loginWithOthub(hubToken: string): Observable<User> {
+    return this.loginWithOthubUC.execute(hubToken).pipe(tap(user => this.setUser(user)));
   }
 
   // 𓆟 Restaura valor correspondente. 𓆟
