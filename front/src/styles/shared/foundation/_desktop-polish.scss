@@ -131,11 +131,8 @@ body {
 .program-table-head, .report-table-head { font-size: 11px; font-weight: 650; }
 .program-row { transition: background .12s ease; }
 .program-row:hover, .program-row.selected { background: #f3f6fd; }
-.program-detail h2, .account-password h2, .account-side h2, .account-side h3 { font-weight: 650; }
+.program-detail h2 { font-weight: 650; }
 .report-row { border-color: var(--border-subtle); }
-.account-grid { gap: 16px; }
-.account-password, .account-side .card { padding: 20px; }
-.account-user { border: 1px solid var(--border-soft); background: #f6f7fa; }
 
 .backdrop { background: rgba(18, 27, 48, .42); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
 .modal { border-color: var(--border); border-radius: var(--radius); box-shadow: 0 8px 24px rgba(27, 44, 83, .12); }

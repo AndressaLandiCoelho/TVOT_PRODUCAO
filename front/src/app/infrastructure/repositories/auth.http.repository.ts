@@ -33,9 +33,5 @@ export class HttpAuthRepository extends AuthRepository {
     return this.http.post<unknown>(api('/auth/othub/session'), { hubToken }).pipe(map(accessTokenFrom));
   }
 
-  // 𓆟 Atualiza senha. 𓆟
-  changePassword(currentPassword: string, newPassword: string): Observable<void> {
-    return this.http.patch<void>(api('/users/me/password'), { currentPassword, newPassword });
-  }
 }
 // 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟

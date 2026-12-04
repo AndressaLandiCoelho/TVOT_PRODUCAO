@@ -22,7 +22,7 @@ export const authGuard: CanActivateFn = (_route, state) => {
 
     return auth.loginWithOthub(hubToken).pipe(
       map(() => router.createUrlTree(['/calendario'])),
-      catchError(() => of(router.createUrlTree(['/login']))),
+      catchError(() => of(router.createUrlTree(['/sso/callback']))),
     );
   }
 

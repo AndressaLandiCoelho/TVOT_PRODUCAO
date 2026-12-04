@@ -39,18 +39,14 @@ export const routes: Routes = [
         path: 'programacao/nova',
         loadComponent: () => import('@presentation/pages/create-program.page').then(module => module.CreateProgramPage),
       },
-      {
-        path: 'relatorios',
-        loadComponent: () => import('@presentation/pages/reports.page').then(module => module.ReportsPage),
-      },
+        {
+          path: 'relatorios',
+          loadComponent: () => import('@presentation/pages/reports.page').then(module => module.ReportsPage),
+        },
       {
         path: 'usuarios',
         canActivate: [adminGuard],
         loadComponent: () => import('@presentation/pages/users.page').then(module => module.UsersPage),
-      },
-      {
-        path: 'perfil',
-        loadComponent: () => import('@presentation/pages/profile.page').then(module => module.ProfilePage),
       },
     ],
   },

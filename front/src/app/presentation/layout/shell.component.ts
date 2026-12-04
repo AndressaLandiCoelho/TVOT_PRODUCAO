@@ -28,13 +28,13 @@ import { IconComponent } from '@presentation/ui/shared/icon.component';
           }
         </nav>
         <div class="account-area">
-          <a class="account-link" routerLink="/perfil" routerLinkActive="active" [attr.title]="accountTitle()">
+          <div class="account-summary" [attr.title]="accountTitle()">
             <span class="avatar">{{ auth.user()?.name?.[0] ?? 'U' }}</span>
             <span class="account-copy">
               <strong>{{ auth.user()?.name }}</strong>
               <small>{{ auth.user()?.email }}</small>
             </span>
-          </a>
+          </div>
           <button class="btn account-logout" type="button" aria-label="Sair da conta" title="Sair da conta" (click)="auth.logout()">
             <app-icon name="logout" [size]="17"/><span class="account-logout-label">Sair</span>
           </button>
@@ -77,9 +77,11 @@ export class ShellComponent {
       { path: '/calendario', label: 'Calendário', icon: 'calendar' },
       { path: '/publicacoes', label: 'Conteúdos', icon: 'document' },
       { path: '/programacao', label: 'Programações', icon: 'layers' },
-      { path: '/relatorios', label: 'Relatórios', icon: 'chart' },
     ];
-    if (this.auth.isAdmin()) items.push({ path: '/usuarios', label: 'Usuários', icon: 'users' });
+    if (this.auth.isAdmin()) {
+      items.push({ path: '/relatorios', label: 'Relatórios', icon: 'chart' });
+      items.push({ path: '/usuarios', label: 'Usuários', icon: 'users' });
+    }
     return items;
   };
 

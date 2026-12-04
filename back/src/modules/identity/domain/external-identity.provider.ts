@@ -1,5 +1,6 @@
 export interface ExternalIdentity {
   email: string;
+  name?: string;
 }
 
 /** Boundary for validating an identity token issued by an external identity provider. */

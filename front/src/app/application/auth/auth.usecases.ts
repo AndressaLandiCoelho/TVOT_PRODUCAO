@@ -34,12 +34,4 @@ export class GetCurrentUserUseCase {
   execute(): Observable<User> { return this.users.me(); }
 }
 
-@Injectable({ providedIn: 'root' })
-export class ChangeOwnPasswordUseCase {
-  private auth = inject(AuthRepository);
-  // 𓆟 Executa o caso de uso que altera a senha do usuário autenticado. 𓆟
-  execute(currentPassword: string, newPassword: string): Observable<void> {
-    return this.auth.changePassword(currentPassword, newPassword);
-  }
-}
 // 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟

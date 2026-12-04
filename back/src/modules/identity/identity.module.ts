@@ -4,7 +4,6 @@ import { Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { CreateUserUseCase } from './application/use-cases/create-user.use-case';
-import { ChangeOwnPasswordUseCase } from './application/use-cases/change-own-password.use-case';
 import { GetUserUseCase } from './application/use-cases/get-user.use-case';
 import { ListUsersUseCase } from './application/use-cases/list-users.use-case';
 import { LoginWithOthubUseCase } from './application/use-cases/login-with-othub.use-case';
@@ -33,7 +32,6 @@ import { UsersController } from './presentation/users.controller';
     LoginWithOthubUseCase,
     LoginUseCase,
     ResetUserPasswordUseCase,
-    ChangeOwnPasswordUseCase,
     CreateUserUseCase,
     ListUsersUseCase,
     GetUserUseCase,

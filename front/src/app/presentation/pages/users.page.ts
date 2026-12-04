@@ -61,7 +61,7 @@ import { ModalComponent } from '@presentation/ui/shared/modal.component';
         <div class="stack">
           <p>Nova senha temporária para <strong>{{ resetPasswordUserName() }}</strong>:</p>
           <label class="field">Senha temporária<input class="input" type="text" [value]="temporaryPassword()" readonly aria-label="Senha temporária"></label>
-          <p class="muted">Copie e compartilhe por um canal seguro. Esta senha será exibida somente agora; o usuário poderá alterá-la no perfil.</p>
+          <p class="muted">Copie e compartilhe por um canal seguro. Esta senha será exibida somente agora.</p>
           <button class="btn primary block" type="button" (click)="closePasswordReset()">Concluir</button>
         </div>
       </app-modal>

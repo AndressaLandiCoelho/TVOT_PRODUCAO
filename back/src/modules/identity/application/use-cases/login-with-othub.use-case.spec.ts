@@ -2,6 +2,7 @@ import { UnauthorizedError } from '../../../../shared/domain/errors';
 import { Role } from '../../../../shared/domain/role';
 import { AccessTokenIssuer } from '../../domain/access-token-issuer';
 import { ExternalIdentityProvider } from '../../domain/external-identity.provider';
+import { PasswordHasher } from '../../domain/password-hasher';
 import { User } from '../../domain/user.entity';
 import { UserRepository } from '../../domain/user.repository';
 import { Email } from '../../domain/email.vo';
@@ -10,9 +11,18 @@ import { AdminMutationSession } from '../../domain/user.repository';
 import { PaginatedItems, Pagination } from '../../../../shared/domain/pagination';
 
 class TestExternalIdentityProvider extends ExternalIdentityProvider {
-  async authenticate(): Promise<{ email: string }> {
-    return { email: '  USER@example.com ' };
+  async authenticate(): Promise<{ email: string; name: string }> {
+    return { email: '  USER@example.com ', name: ' Verified User ' };
   }
+}
+
+class TestPasswordHasher extends PasswordHasher {
+  hashedValue = '';
+  async hash(plain: string): Promise<string> {
+    this.hashedValue = plain;
+    return 'hashed-random-password';
+  }
+  async compare(): Promise<boolean> { return false; }
 }
 
 class TestUserRepository extends UserRepository {
@@ -26,7 +36,18 @@ class TestUserRepository extends UserRepository {
     active: true,
   });
 
-  async save(user: User): Promise<User> { return user; }
+  async save(user: User): Promise<User> {
+    if (user.id !== null) return user;
+    this.user = User.restore({
+      id: 8,
+      name: user.name,
+      email: user.email,
+      passwordHash: user.passwordHash,
+      roles: user.roles,
+      active: user.active,
+    });
+    return this.user;
+  }
   async findById(): Promise<User | null> { return null; }
   async findByEmail(email: string): Promise<User | null> {
     this.requestedEmail = email;
@@ -51,7 +72,7 @@ describe('LoginWithOthubUseCase', () => {
   it('uses the verified email and TVOT roles to issue a TVOT token', async () => {
     const users = new TestUserRepository();
     const tokens = new TestAccessTokenIssuer();
-    const useCase = new LoginWithOthubUseCase(new TestExternalIdentityProvider(), users, tokens);
+    const useCase = new LoginWithOthubUseCase(new TestExternalIdentityProvider(), users, tokens, new TestPasswordHasher());
 
     await expect(useCase.execute('validated-hub-token')).resolves.toEqual({
       accessToken: 'tvot-access-token',
@@ -61,14 +82,29 @@ describe('LoginWithOthubUseCase', () => {
     expect(tokens.issuedPayload).toEqual({ userId: 7, roles: [Role.EDITOR] });
   });
 
-  it('rejects unknown and inactive TVOT users without issuing a token', async () => {
+  it('provisions a non-admin TVOT user for a verified OTHub identity', async () => {
+    const users = new TestUserRepository();
+    users.user = null;
+    const tokens = new TestAccessTokenIssuer();
+    const passwords = new TestPasswordHasher();
+    const useCase = new LoginWithOthubUseCase(new TestExternalIdentityProvider(), users, tokens, passwords);
+
+    await expect(useCase.execute('validated-hub-token')).resolves.toEqual({
+      accessToken: 'tvot-access-token',
+    });
+    const provisionedUser = users.user as User | null;
+    expect(users.requestedEmail).toBe('user@example.com');
+    expect(provisionedUser?.name).toBe('Verified User');
+    expect(provisionedUser?.active).toBe(true);
+    expect(provisionedUser?.roles).toEqual([Role.EDITOR]);
+    expect(passwords.hashedValue).toHaveLength(43);
+    expect(tokens.issuedPayload).toEqual({ userId: 8, roles: [Role.EDITOR] });
+  });
+
+  it('rejects inactive TVOT users without issuing a token', async () => {
     const users = new TestUserRepository();
     const tokens = new TestAccessTokenIssuer();
-    const useCase = new LoginWithOthubUseCase(new TestExternalIdentityProvider(), users, tokens);
-
-    users.user = null;
-    await expect(useCase.execute('validated-hub-token')).rejects.toBeInstanceOf(UnauthorizedError);
-    expect(tokens.issuedPayload).toBeNull();
+    const useCase = new LoginWithOthubUseCase(new TestExternalIdentityProvider(), users, tokens, new TestPasswordHasher());
 
     users.user = User.restore({
       id: 7,

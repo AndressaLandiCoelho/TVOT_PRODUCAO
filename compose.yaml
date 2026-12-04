@@ -59,6 +59,19 @@ services:
       retries: 3
       start_period: 30s
 
+  front:
+    build:
+      context: ./front
+      dockerfile: Dockerfile
+      args:
+        API_URL: ${FRONT_API_URL:-http://localhost:3010}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${FRONT_PORT:-4010}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
 volumes:
   tvot_data:
   tvot_media:

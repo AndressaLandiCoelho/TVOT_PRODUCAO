@@ -218,18 +218,6 @@ body {
 .empty-icon { display: grid; width: 54px; height: 54px; place-items: center; border-radius: 50%; color: var(--blue); background: #edf0fa; }
 .report-note { padding-top: 4px; }
 
-.tabs { display: flex; gap: 28px; margin-bottom: 22px; border-bottom: 1px solid var(--border); }
-.tab { padding: 10px 0; border: 0; border-bottom: 2px solid transparent; color: var(--muted); background: transparent; font: inherit; text-align: left; }
-.tab.active { color: var(--blue); border-color: var(--blue); }
-.account-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(230px, .9fr); gap: 22px; align-items: start; }
-.account-password { padding: 20px 24px; }
-.account-password h2, .account-side h2, .account-side h3 { margin: 0 0 8px; font-size: 19px; font-weight: 500; }
-.account-user { display: flex; align-items: center; gap: 12px; margin: 18px 0 22px; padding: 12px 14px; border-radius: 6px; background: #f3f4f6; }
-.account-side .card { padding: 18px 20px; }
-.account-side .card p { margin: 12px 0; }
-.account-password .stack { gap: 14px; }
-.account-password .actions { justify-content: space-between; padding-top: 6px; }
-.main > .profile { max-width: none; }
 
 .login {
   min-height: 100dvh;
@@ -292,8 +280,6 @@ body {
   .report-row .report-title { grid-column: 1 / -1; }
   .report-row > span:nth-child(4) { grid-column: 2; grid-row: 2; justify-self: end; }
   .report-row > span:nth-child(5) { justify-self: end; color: var(--muted); font-size: 12px; }
-  .account-grid { grid-template-columns: 1fr; gap: 12px; }
-  .account-password { padding: 16px; }
   .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .tile-info { align-items: flex-start; flex-direction: column; }
   .tile-info .status { align-self: flex-start; }

@@ -14,13 +14,14 @@ describe('OthubIdentityProvider', () => {
   it('validates the bearer token against the configured OTHub API', async () => {
     const fetchMock = jest.spyOn(globalThis, 'fetch').mockResolvedValue(
       new Response(JSON.stringify({
-        user: { email: 'person@example.com', active: true },
+        user: { email: 'person@example.com', name: 'Test Person', active: true },
         userAccess: [{ application: { name: 'TVOT', isActive: true } }],
       }), { status: 200 }),
     );
 
     await expect(provider.authenticate('hub-access-token')).resolves.toEqual({
       email: 'person@example.com',
+      name: 'Test Person',
     });
     expect(fetchMock).toHaveBeenCalledWith(
       new URL('https://hub.example.com/api/auth/me'),

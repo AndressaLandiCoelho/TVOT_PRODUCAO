@@ -8,8 +8,10 @@ if (!apiUrlValue) {
 }
 
 const apiUrl = new URL(apiUrlValue);
-if (apiUrl.protocol !== 'https:' || apiUrl.username || apiUrl.password) {
-  throw new Error('API_URL deve ser uma URL HTTPS sem credenciais.');
+const isLocalHttp = apiUrl.protocol === 'http:'
+  && ['localhost', '127.0.0.1', '[::1]'].includes(apiUrl.hostname);
+if ((!isLocalHttp && apiUrl.protocol !== 'https:') || apiUrl.username || apiUrl.password) {
+  throw new Error('API_URL deve ser HTTPS ou HTTP para localhost, sem credenciais.');
 }
 
 const scriptDirectory = dirname(fileURLToPath(import.meta.url));

@@ -7,13 +7,12 @@ import { AuthUser } from '../../../shared/presentation/auth/auth-user';
 import { CurrentUser } from '../../../shared/presentation/auth/current-user.decorator';
 import { Roles } from '../../../shared/presentation/auth/roles.decorator';
 import { CreateUserUseCase } from '../application/use-cases/create-user.use-case';
-import { ChangeOwnPasswordUseCase } from '../application/use-cases/change-own-password.use-case';
 import { GetUserUseCase } from '../application/use-cases/get-user.use-case';
 import { ListUsersUseCase } from '../application/use-cases/list-users.use-case';
 import { ResetUserPasswordUseCase } from '../application/use-cases/reset-user-password.use-case';
 import { SetUserActiveUseCase } from '../application/use-cases/set-user-active.use-case';
 import { UpdateUserRolesUseCase } from '../application/use-cases/update-user-roles.use-case';
-import { ChangeOwnPasswordDto, CreateUserDto, SetActiveDto, UpdateRolesDto } from './dtos';
+import { CreateUserDto, SetActiveDto, UpdateRolesDto } from './dtos';
 import { PaginationQuery } from '../../../shared/presentation/pagination.dto';
 
 @Controller('users')
@@ -27,7 +26,6 @@ export class UsersController {
     private readonly getUser: GetUserUseCase,
     private readonly updateRoles: UpdateUserRolesUseCase,
     private readonly setActive: SetUserActiveUseCase,
-    private readonly changeOwnPassword: ChangeOwnPasswordUseCase,
     private readonly resetUserPassword: ResetUserPasswordUseCase,
   ) {}
 
@@ -35,14 +33,6 @@ export class UsersController {
   @Get('me')
   me(@CurrentUser() user: AuthUser) {
     return this.getUser.execute(user.id);
-  }
-
-  // Atualiza change Password conforme os dados recebidos.
-  @Patch('me/password')
-  @Roles(Role.EDITOR, Role.ADMIN)
-  async changePassword(@CurrentUser() user: AuthUser, @Body() dto: ChangeOwnPasswordDto) {
-    await this.changeOwnPassword.execute({ userId: user.id, ...dto });
-    return { changed: true };
   }
 
   // ☆ ★ ✮ ---- somente ADMIN ---- ☆ ★ ✮

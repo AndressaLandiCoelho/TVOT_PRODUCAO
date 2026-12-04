@@ -18,11 +18,6 @@ export class OthubLoginDto {
   @IsString() @MinLength(1) @MaxLength(8192) hubToken: string;
 }
 
-export class ChangeOwnPasswordDto {
-  @IsString() @MaxLength(MAX_PASSWORD_LENGTH) currentPassword: string;
-  @IsString() @MinLength(MIN_PASSWORD_LENGTH) @MaxLength(MAX_PASSWORD_LENGTH) newPassword: string;
-}
-
 export class CreateUserDto {
   @IsString() @MinLength(MIN_USER_NAME_LENGTH) @MaxLength(MAX_USER_NAME_LENGTH) name: string;
   @IsEmail() @MaxLength(MAX_EMAIL_LENGTH) email: string;

@@ -42,14 +42,13 @@
     background: #fff;
     border-top-color: var(--border-soft);
   }
-  .account-area .account-link {
+  .account-area .account-summary {
     min-height: 0;
     gap: 10px;
     padding: 0;
     border-top: 0;
   }
-  .account-link:hover, .account-link.active { background: #f8f9fb; }
-  .account-link .avatar { width: 34px; height: 34px; border-radius: 50%; font-size: 14px; }
+  .account-summary .avatar { width: 34px; height: 34px; border-radius: 50%; font-size: 14px; }
   .account-copy { gap: 3px; }
   .account-copy strong { color: #344054; font-size: 12px; font-weight: 600; }
   .account-copy small { color: #7a8495; font-size: 11px; }

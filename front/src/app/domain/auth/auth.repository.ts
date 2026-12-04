@@ -5,8 +5,6 @@ import { Observable } from 'rxjs';
 export abstract class AuthRepository {
   /** Troca um token validado pelo OTHub por um token de acesso do TVOT. */
   abstract loginWithOthub(hubToken: string): Observable<string>;
-  // 𓆟 Atualiza senha. 𓆟
-  abstract changePassword(currentPassword: string, newPassword: string): Observable<void>;
 }
 
 /** Porta de armazenamento da sessão (implementada na infraestrutura). */

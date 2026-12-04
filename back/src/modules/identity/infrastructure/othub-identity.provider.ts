@@ -6,6 +6,7 @@ import { ExternalIdentity, ExternalIdentityProvider } from '../domain/external-i
 interface OthubUserResponse {
   user?: {
     email?: unknown;
+    name?: unknown;
     active?: unknown;
   };
   userAccess?: {
@@ -74,6 +75,9 @@ export class OthubIdentityProvider extends ExternalIdentityProvider {
       throw new UnauthorizedError('Não foi possível autenticar no TVOT.');
     }
 
-    return { email: user.email };
+    return {
+      email: user.email,
+      name: typeof user.name === 'string' ? user.name : undefined,
+    };
   }
 }
