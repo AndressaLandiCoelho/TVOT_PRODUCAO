@@ -80,7 +80,6 @@ export class ShellComponent {
     ];
     if (this.auth.isAdmin()) {
       items.push({ path: '/relatorios', label: 'Relatórios', icon: 'chart' });
-      items.push({ path: '/usuarios', label: 'Usuários', icon: 'users' });
     }
     return items;
   };

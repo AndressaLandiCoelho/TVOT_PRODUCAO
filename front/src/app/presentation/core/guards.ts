@@ -32,12 +32,4 @@ export const authGuard: CanActivateFn = (_route, state) => {
   }));
 };
 
-export const adminGuard: CanActivateFn = () => {
-  const auth = inject(AuthState);
-  const router = inject(Router);
-  return auth.restore().pipe(map(ok => {
-    if (ok && auth.isAdmin()) return true;
-    return router.createUrlTree(['/']);
-  }));
-};
 // 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟

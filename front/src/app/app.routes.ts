@@ -1,7 +1,7 @@
 // 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
 // 𓆟 Define as rotas da aplicação e associa cada caminho à respectiva página. 𓆟
 import { Routes } from '@angular/router';
-import { adminGuard, authGuard } from '@presentation/core/guards';
+import { authGuard } from '@presentation/core/guards';
 
 export const routes: Routes = [
   {
@@ -39,14 +39,9 @@ export const routes: Routes = [
         path: 'programacao/nova',
         loadComponent: () => import('@presentation/pages/create-program.page').then(module => module.CreateProgramPage),
       },
-        {
-          path: 'relatorios',
-          loadComponent: () => import('@presentation/pages/reports.page').then(module => module.ReportsPage),
-        },
       {
-        path: 'usuarios',
-        canActivate: [adminGuard],
-        loadComponent: () => import('@presentation/pages/users.page').then(module => module.UsersPage),
+        path: 'relatorios',
+        loadComponent: () => import('@presentation/pages/reports.page').then(module => module.ReportsPage),
       },
     ],
   },

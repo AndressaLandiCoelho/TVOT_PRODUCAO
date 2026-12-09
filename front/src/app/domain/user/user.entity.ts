@@ -10,13 +10,6 @@ export interface User {
   active: boolean;
 }
 
-export interface NewUser {
-  name: string;
-  email: string;
-  password: string;
-  roles: Role[];
-}
-
 export const hasRole = (user: User | null, role: Role): boolean => !!user?.roles?.includes(role);
 export const isAdmin = (user: User | null): boolean => hasRole(user, 'ADMIN');
 // 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
