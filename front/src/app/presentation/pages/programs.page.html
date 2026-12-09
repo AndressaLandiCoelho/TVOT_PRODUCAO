@@ -23,12 +23,15 @@
 
           <app-program-sequence
             [programId]="program.id"
+            [programName]="program.name"
             [entries]="program.entries"
             [expiredPublicationIds]="expiredPublicationIds()"
-            [nextScheduleLabelFor]="nextScheduleLabelFor"
+            [nextScheduleFor]="nextScheduleFor"
+            [scheduleLabelFor]="scheduleLabelFor"
             [allEntriesExpired]="allEntriesExpired(program)"
             (addRequested)="openAddEntries()"
             (previewRequested)="previewEntry.set($event)"
+            (editRequested)="editSchedule($event)"
             (removeRequested)="requestRemoveEntry(program, $event)"/>
         </section>
         <app-program-connection-panel
@@ -68,7 +71,7 @@
         (closed)="previewOpen.set(false)"/>
     }
 
-    <app-program-add-entries-dialog
+    <app-add-content-dialog
       [open]="modal()"
       [program]="selected()"
       [today]="today"
@@ -76,6 +79,30 @@
       (programUpdated)="updateSelectedProgram($event)"
       (refreshRequested)="load()"
       (errorChanged)="error.set($event)"/>
+
+    @if (editingSchedule(); as schedule) {
+      <app-calendar-entry-dialog
+        [date]="schedule.date"
+        [dateLabel]="formatDate(schedule.date)"
+        [entries]="emptyScheduleEntries"
+        [programs]="scheduleEditPrograms()"
+        [readyPublications]="scheduleEditPublications()"
+        [form]="scheduleEditForm()"
+        [editing]="schedule"
+        [past]="schedule.date < today"
+        [saving]="scheduleEditSaving()"
+        [canRemoveScheduleEntry]="canRemoveScheduleEntry"
+        [titleFor]="scheduleTitleFor"
+        [programNameFor]="scheduleProgramNameFor"
+        [publicationTitle]="schedulePublicationTitle"
+        [publicationOf]="schedulePublicationOf"
+        [formatDate]="formatDate"
+        [error]="scheduleEditError()"
+        (closed)="closeScheduleEdit()"
+        (formChanged)="scheduleEditForm.set($event)"
+        (saveRequested)="saveScheduleEdit()"
+        (resetRequested)="closeScheduleEdit()"/>
+    }
 
     <app-program-dialogs
       [previewEntry]="previewEntry()"

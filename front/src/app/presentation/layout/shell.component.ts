@@ -36,7 +36,7 @@ import { IconComponent } from '@presentation/ui/shared/icon.component';
             </span>
           </div>
           <button class="btn account-logout" type="button" aria-label="Sair da conta" title="Sair da conta" (click)="auth.logout()">
-            <app-icon name="logout" [size]="17"/><span class="account-logout-label">Sair</span>
+            <app-icon name="logout" [size]="17"/>
           </button>
         </div>
       </aside>

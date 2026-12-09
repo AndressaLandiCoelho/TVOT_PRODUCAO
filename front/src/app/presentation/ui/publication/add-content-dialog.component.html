@@ -1,8 +1,7 @@
 <!-- 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 -->
-<!-- 𓆟 Define a estrutura e os bindings do template program-add-entries-dialog, usado pela interface do frontend. 𓆟 -->
+<!-- 𓆟 Define a estrutura e os bindings do template add-content-dialog, usado pela interface do frontend. 𓆟 -->
     @if (open()) {
       <app-modal class="calendar-modal add-content-modal" title="Adicionar conteúdos"
-        subtitle="Selecione as mídias da biblioteca e configure os horários de exibição."
         (closed)="requestClose()">
         <form class="add-content-dialog" (ngSubmit)="saveEntries()">
           @if (reviewing()) {
@@ -10,7 +9,7 @@
               <div class="calendar-review-overview">
                 <div class="calendar-review-programs">
                   <i aria-hidden="true"></i>
-                  <strong>{{ program()?.name }}</strong>
+                  <strong>{{ selectedProgram()?.name }}</strong>
                 </div>
                 <div class="calendar-review-counts">
                   <span>
@@ -40,7 +39,7 @@
                 </span>
                 <div class="actions">
                   <button class="btn" type="button" [disabled]="saving()" (click)="reviewing.set(false)">Voltar e ajustar</button>
-                  <button class="btn primary" type="button" [disabled]="saving() || !selectedPublicationIds().length || !schedulesValid()" (click)="confirmSaveEntries()">
+                  <button class="btn primary" type="button" [disabled]="saving() || !selectedProgram() || !selectedPublicationIds().length || !schedulesValid()" (click)="confirmSaveEntries()">
                     @if (saving()) {
                       Agendando…
                     } @else if (entriesAdded()) {
@@ -53,33 +52,46 @@
               </div>
             </section>
           } @else {
-            <div class="add-content-context">
-              <app-publication-schedule-fields [schedule]="sharedSchedule()" [minDate]="today()"
-                [disabled]="saving()" namePrefix="programSchedule"
-                (scheduleChanged)="updateSharedSchedule($event.field, $event.value)"/>
-              <div class="add-content-program-summary">
-                <app-icon name="layers" [size]="15"/>
-                <strong>Programação</strong>
-                <span>{{ program()?.name }}</span>
-                <small>Destino selecionado</small>
-              </div>
-            </div>
             <app-publication-picker
               [publications]="availablePublications()"
               [selectedIds]="selectedPublicationIds()"
               [loading]="publicationsLoading()"
               [loadError]="publicationsLoadError()"
-              [selectionDisabled]="saving() || entriesAdded()"
+              [selectionDisabled]="saving() || entriesAdded() || !selectedProgram()"
               [alreadyAdded]="entriesAdded()"
               [cancelDisabled]="cancelDisabled()"
-              [confirmDisabled]="saving() || !selectedPublicationIds().length || !schedulesValid()"
+              [confirmDisabled]="saving() || !selectedProgram() || !selectedPublicationIds().length || !schedulesValid()"
               [confirmLabel]="confirmLabel()"
               (selectionChanged)="togglePublication($event.publicationId, $event.checked)"
               (clearSelectionRequested)="clearPublicationSelection()"
               (retryRequested)="loadPublications()"
               (cancelled)="requestClose()">
+              <div picker-context-fields>
+                <app-publication-schedule-fields [schedule]="sharedSchedule()" [minDate]="today()"
+                  [disabled]="saving()" namePrefix="programSchedule"
+                  (scheduleChanged)="updateSharedSchedule($event.field, $event.value)"/>
+              </div>
+              <div picker-context-program>
+                @if (programOptions().length) {
+                  <fieldset class="calendar-program-selector">
+                    <legend>Programação</legend>
+                    <div class="calendar-program-options">
+                      @for (program of programOptions(); track program.id) {
+                        <label class="calendar-program-option" [class.is-selected]="selectedProgramId() === program.id">
+                          <input type="radio" name="programDestination" [value]="program.id"
+                            [checked]="selectedProgramId() === program.id"
+                            [disabled]="programSelectionDisabled()" (change)="selectProgram(program.id)">
+                          <app-icon name="layers" [size]="16"/>
+                          <span>{{ program.name }}</span>
+                        </label>
+                      }
+                    </div>
+                  </fieldset>
+                } @else {
+                  <p class="muted">Nenhuma programação disponível. <a routerLink="/programacao/nova" (click)="requestClose()">Criar programação</a></p>
+                }
+              </div>
               <div picker-selection-details>
-                <small class="add-content-schedule-note">{{ program()?.name }} · {{ sharedSchedule().startTime }}–{{ sharedSchedule().endTime }}</small>
                 @if (saving() && scheduleProgress().total) {
                   <app-schedule-progress [progress]="scheduleProgress()"/>
                 }

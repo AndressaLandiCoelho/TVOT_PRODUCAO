@@ -72,35 +72,35 @@ type FormField = keyof CalendarEntryForm;
         } @else {
           @if (past()) { <p class="muted">Esta data já passou.</p> }
           <label class="field">Programação
-            <select class="input" name="editProgram" [ngModel]="form().programId" (ngModelChange)="updateForm('programId', $event)" required>
+            <select class="input" name="editProgram" [ngModel]="form().programId" (ngModelChange)="updateForm('programId', $event)" [disabled]="saving()" required>
               <option [ngValue]="null" disabled>Escolha uma programação</option>
               @for (program of programs(); track program.id) { <option [ngValue]="program.id">{{ program.name }}</option> }
             </select>
           </label>
-          <select class="input" name="pub" [ngModel]="form().publicationId" (ngModelChange)="updateForm('publicationId', $event)" [disabled]="!!editing()">
+          <select class="input" name="pub" [ngModel]="form().publicationId" (ngModelChange)="updateForm('publicationId', $event)" [disabled]="!!editing() || saving()">
             <option [ngValue]="null" disabled>Conteúdo publicado</option>
             @for (publication of readyPublications(); track publication.id) { <option [ngValue]="publication.id">{{ publication.title }}</option> }
           </select>
           @if (!editing()) {
             <label class="field">Repetir até (inclusive)
-              <app-date-picker name="scheduleEndDate" [min]="date()" [ngModel]="form().endDate" (ngModelChange)="updateForm('endDate', $event)" required/>
+              <app-date-picker name="scheduleEndDate" [min]="date()" [ngModel]="form().endDate" (ngModelChange)="updateForm('endDate', $event)" [disabled]="saving()" required/>
             </label>
           }
           <div class="grid-2">
-            <label class="field">Início<input class="input" type="time" name="start" [ngModel]="form().startTime" (ngModelChange)="updateForm('startTime', $event)"></label>
-            <label class="field">Fim<input class="input" type="time" name="end" [ngModel]="form().endTime" (ngModelChange)="updateForm('endTime', $event)"></label>
+            <label class="field">Início<input class="input" type="time" name="start" [ngModel]="form().startTime" (ngModelChange)="updateForm('startTime', $event)" [disabled]="saving()"></label>
+            <label class="field">Fim<input class="input" type="time" name="end" [ngModel]="form().endTime" (ngModelChange)="updateForm('endTime', $event)" [disabled]="saving()"></label>
           </div>
           @if (publicationOf()(form().publicationId ?? 0)?.type === 'MESSAGE') {
             <p class="muted">A mensagem ficará fixa na faixa inferior durante todo o horário agendado.</p>
           } @else {
             <label class="field">Duração planejada (segundos, opcional)
-              <input class="input" type="number" min="1" max="3600" name="turn" [ngModel]="form().turnSeconds" (ngModelChange)="updateForm('turnSeconds', $event)" placeholder="Usa a duração do conteúdo">
+              <input class="input" type="number" min="1" max="3600" name="turn" [ngModel]="form().turnSeconds" (ngModelChange)="updateForm('turnSeconds', $event)" [disabled]="saving()" placeholder="Usa a duração do conteúdo">
             </label>
           }
           @if (error()) { <p class="error">{{ error() }}</p> }
           <div class="actions">
-            @if (editing()) { <button class="btn" type="button" (click)="resetRequested.emit()">Cancelar</button> }
-            <button class="btn primary" type="submit" [disabled]="past()">
+            @if (editing()) { <button class="btn" type="button" [disabled]="saving()" (click)="resetRequested.emit()">Cancelar</button> }
+            <button class="btn primary" type="submit" [disabled]="past() || saving()">
               @if (editing()) { Salvar alterações } @else { Revisar agendamento }
             </button>
           </div>
@@ -119,6 +119,7 @@ export class CalendarEntryDialogComponent {
   readonly editing = input<ScheduleEntry | null>(null);
   readonly reviewing = input(false);
   readonly past = input(false);
+  readonly saving = input(false);
   readonly canRemoveScheduleEntry = input.required<(entry: ScheduleEntry) => boolean>();
   readonly error = input('');
   readonly titleFor = input.required<(entry: ScheduleEntry) => string>();

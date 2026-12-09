@@ -1,7 +1,8 @@
 // 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Implementa o componente program-add-entries-dialog, incluindo o estado e as interações de sua interface. 𓆟
+// 𓆟 Implementa o componente add-content-dialog, incluindo o estado e as interações de sua interface. 𓆟
 import { Component, OnChanges, SimpleChanges, computed, inject, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { AddProgramEntriesUseCase } from '@application/program/program.usecases';
 import { ListPublicationsUseCase } from '@application/publication/publication.usecases';
 import { ScheduleEntriesUseCase } from '@application/schedule/schedule-entries.usecase';
@@ -21,12 +22,13 @@ import { IconComponent } from '../shared/icon.component';
 import { ModalComponent } from '../shared/modal.component';
 import { PublicationPickerComponent } from '../publication/publication-picker.component';
 import { PublicationScheduleFieldsComponent } from '../publication/publication-schedule-fields.component';
-import { ScheduleProgressComponent } from './schedule-progress.component';
+import { ScheduleProgressComponent } from '../program/schedule-progress.component';
 
 @Component({
-  selector: 'app-program-add-entries-dialog',
+  selector: 'app-add-content-dialog',
   imports: [
     FormsModule,
+    RouterLink,
     CalendarReviewTableComponent,
     IconComponent,
     ModalComponent,
@@ -34,15 +36,17 @@ import { ScheduleProgressComponent } from './schedule-progress.component';
     PublicationScheduleFieldsComponent,
     ScheduleProgressComponent,
   ],
-  templateUrl: './program-add-entries-dialog.component.html',
+  templateUrl: './add-content-dialog.component.html',
 })
-export class ProgramAddEntriesDialogComponent implements OnChanges {
+export class AddContentDialogComponent implements OnChanges {
   private readonly listPublications = inject(ListPublicationsUseCase);
   private readonly addProgramEntries = inject(AddProgramEntriesUseCase);
   private readonly scheduleEntriesUseCase = inject(ScheduleEntriesUseCase);
   private readonly toastService = inject(ToastService);
   readonly open = input(false);
   readonly program = input<Program | null>(null);
+  readonly programs = input<Program[]>([]);
+  readonly defaultDate = input('');
   readonly today = input.required<string>();
   readonly formatDate = formatDate;
   readonly closed = output<void>();
@@ -53,6 +57,7 @@ export class ProgramAddEntriesDialogComponent implements OnChanges {
   readonly publications = signal<Publication[]>([]);
   readonly publicationsLoading = signal(false);
   readonly publicationsLoadError = signal('');
+  readonly selectedProgramId = signal<number | null>(null);
   readonly selectedPublicationIds = signal<number[]>([]);
   readonly sharedSchedule = signal<PublicationScheduleForm>({ date: '', endDate: '', startTime: '', endTime: '' });
   readonly scheduledEntries = signal<Array<Pick<ScheduleEntry, 'publicationId' | 'date'>>>([]);
@@ -63,8 +68,19 @@ export class ProgramAddEntriesDialogComponent implements OnChanges {
   readonly scheduleProgress = signal({ completed: 0, total: 0 });
   private publicationsLoaded = false;
 
+  readonly selectedProgram = computed(() => {
+    const fixedProgram = this.program();
+    if (fixedProgram) return fixedProgram;
+    const selectedId = this.selectedProgramId();
+    return this.programs().find(program => program.id === selectedId) ?? null;
+  });
+  readonly programOptions = computed(() => {
+    const fixedProgram = this.program();
+    return fixedProgram ? [fixedProgram] : this.programs();
+  });
+  readonly programSelectionDisabled = computed(() => !!this.program() || this.saving() || this.entriesAdded());
   readonly availablePublications = computed(() => {
-    const assigned = new Set(this.program()?.entries.map(entry => entry.publicationId) ?? []);
+    const assigned = new Set(this.selectedProgram()?.entries.map(entry => entry.publicationId) ?? []);
     const retryingSelection = new Set<number>();
     if (this.entriesAdded()) {
       for (const id of this.selectedPublicationIds()) retryingSelection.add(id);
@@ -106,8 +122,9 @@ export class ProgramAddEntriesDialogComponent implements OnChanges {
   // 𓆟 Atualiza o componente quando seus valores de entrada mudam. 𓆟
   ngOnChanges(changes: SimpleChanges): void {
     if (!changes['open'] || !this.open()) return;
+    this.selectedProgramId.set(this.program()?.id ?? null);
     this.selectedPublicationIds.set([]);
-    this.sharedSchedule.set(createDefaultPublicationSchedule(this.today()));
+    this.sharedSchedule.set(createDefaultPublicationSchedule(this.defaultDate() || this.today()));
     this.scheduledEntries.set([]);
     this.entriesAdded.set(false);
     this.reviewing.set(false);
@@ -144,6 +161,17 @@ export class ProgramAddEntriesDialogComponent implements OnChanges {
     this.selectedPublicationIds.set([]);
   }
 
+  // 𓆟 Seleciona o programa de destino. 𓆟
+  selectProgram(programId: number | null): void {
+    if (this.programSelectionDisabled() || this.selectedProgramId() === programId) return;
+    this.selectedProgramId.set(programId);
+    this.selectedPublicationIds.set([]);
+    this.scheduledEntries.set([]);
+    this.entriesAdded.set(false);
+    this.reviewing.set(false);
+    this.setError('');
+  }
+
   // 𓆟 Alterna publicação. 𓆟
   togglePublication(id: number, checked: boolean): void {
     if (this.entriesAdded()) return;
@@ -160,14 +188,17 @@ export class ProgramAddEntriesDialogComponent implements OnChanges {
 
   // 𓆟 Salva itens. 𓆟
   saveEntries(): void {
-    if (!this.program()) return;
+    if (!this.selectedProgram()) {
+      this.setError('Selecione uma programação antes de adicionar conteúdos.');
+      return;
+    }
     this.setError('');
     this.reviewing.set(true);
   }
 
   // 𓆟 Confirma save itens. 𓆟
   confirmSaveEntries(): void {
-    const program = this.program();
+    const program = this.selectedProgram();
     if (!program) return;
     this.reviewing.set(false);
     this.saving.set(true);

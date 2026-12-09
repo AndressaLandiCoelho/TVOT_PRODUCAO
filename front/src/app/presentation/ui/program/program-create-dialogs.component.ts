@@ -24,21 +24,8 @@ import { PublicationScheduleForm } from '@presentation/models/publication-schedu
   template: `
     @if (libraryOpen()) {
       <app-modal class="calendar-modal add-content-modal" title="Adicionar conteúdos"
-        subtitle="Selecione as mídias da biblioteca e configure os horários de exibição."
         (closed)="libraryClosed.emit()">
         <form class="add-content-dialog" (ngSubmit)="selectionConfirmed.emit()">
-          <div class="add-content-context">
-            <div class="add-content-period-heading">
-              <strong>Período e horários de exibição</strong>
-              <small>Aplicados a todos os conteúdos selecionados. Você pode ajustar cada conteúdo depois.</small>
-            </div>
-            <app-publication-schedule-fields [schedule]="schedule()" [minDate]="minDate()"
-              namePrefix="pickerSchedule"
-              (scheduleChanged)="scheduleChanged.emit($event)"/>
-            @if (!scheduleValid()) {
-              <small class="error" role="alert">Informe um período válido, com o horário final após o inicial.</small>
-            }
-          </div>
           <app-publication-picker
             [publications]="publications()"
             [selectedIds]="selectedIds()"
@@ -49,7 +36,20 @@ import { PublicationScheduleForm } from '@presentation/models/publication-schedu
             (selectionChanged)="selectionChanged.emit($event)"
             (clearSelectionRequested)="clearSelectionRequested.emit()"
             (retryRequested)="retryRequested.emit()"
-            (cancelled)="libraryClosed.emit()"/>
+            (cancelled)="libraryClosed.emit()">
+            <div picker-context-fields>
+              <div class="add-content-period-heading">
+                <strong>Período e horários de exibição</strong>
+                <small>Aplicados a todos os conteúdos selecionados. Você pode ajustar cada conteúdo depois.</small>
+              </div>
+              <app-publication-schedule-fields [schedule]="schedule()" [minDate]="minDate()"
+                namePrefix="pickerSchedule"
+                (scheduleChanged)="scheduleChanged.emit($event)"/>
+              @if (!scheduleValid()) {
+                <small class="error" role="alert">Informe um período válido, com o horário final após o inicial.</small>
+              }
+            </div>
+          </app-publication-picker>
         </form>
       </app-modal>
     }

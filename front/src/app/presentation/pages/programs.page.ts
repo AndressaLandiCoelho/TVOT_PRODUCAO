@@ -5,30 +5,36 @@ import { ActivatedRoute, Router } from '@angular/router';
 import {
   DeleteProgramUseCase, GenerateProgramPlayerTokenUseCase, ListProgramsUseCase, RemoveProgramEntryUseCase, UpdateProgramUseCase,
 } from '@application/program/program.usecases';
-import { ListExpiredProgramPublicationsUseCase, ListScheduleUseCase } from '@application/schedule/schedule.usecases';
+import {
+  ListExpiredProgramPublicationsUseCase, ListScheduleUseCase, UpdateScheduleEntryUseCase,
+} from '@application/schedule/schedule.usecases';
+import { Publication } from '@domain/publication/publication.entity';
 import { Program } from '@domain/program/program.entity';
-import { currentBusinessDate, currentBusinessTime } from '@domain/schedule/schedule.rules';
+import { ScheduleEntry } from '@domain/schedule/schedule.entity';
+import { currentBusinessDate, currentBusinessTime, toMinutes } from '@domain/schedule/schedule.rules';
 import { errorMessage } from '@presentation/core/error-message';
 import { formatDate } from '@presentation/core/format';
 import { AuthState } from '@presentation/core/auth.state';
 import { ToastService } from '@presentation/core/toast.service';
 import { IconComponent } from '@presentation/ui/shared/icon.component';
+import { CalendarEntryDialogComponent, type CalendarEntryForm } from '@presentation/ui/calendar/calendar-entry-dialog.component';
 import { ProgramPreviewComponent } from '@presentation/ui/program/program-preview.component';
 import type { ProgramPreviewItem } from '@presentation/models/program-preview-item';
 import { ProgramBrowserComponent } from '@presentation/ui/program/program-browser.component';
 import { ProgramConnectionPanelComponent } from '@presentation/ui/program/program-connection-panel.component';
 import { ProgramSequenceComponent } from '@presentation/ui/program/program-sequence.component';
-import { ProgramAddEntriesDialogComponent } from '@presentation/ui/program/program-add-entries-dialog.component';
+import { AddContentDialogComponent } from '@presentation/ui/publication/add-content-dialog.component';
 import { ProgramDialogsComponent } from '@presentation/ui/program/program-dialogs.component';
 import {
-  copyProgramPlayerUrl, nextProgramSchedule, nextProgramScheduleLabel,
+  copyProgramPlayerUrl, nextProgramScheduleLabel,
   programPreviewItem, upcomingProgramSchedules,
 } from './program-page.helpers';
+import { calendarEntryForm, calendarEntryValidationError, emptyCalendarEntryForm } from './calendar.page.helpers';
 import { ProgramScheduleState } from './program-schedule-state';
 
 @Component({
   selector: 'app-programs',
-  imports: [IconComponent, ProgramPreviewComponent, ProgramBrowserComponent, ProgramConnectionPanelComponent, ProgramSequenceComponent, ProgramAddEntriesDialogComponent, ProgramDialogsComponent],
+  imports: [IconComponent, CalendarEntryDialogComponent, ProgramPreviewComponent, ProgramBrowserComponent, ProgramConnectionPanelComponent, ProgramSequenceComponent, AddContentDialogComponent, ProgramDialogsComponent],
   templateUrl: './programs.page.html',
 })
 export class ProgramsPage implements OnInit, OnDestroy {
@@ -40,6 +46,7 @@ export class ProgramsPage implements OnInit, OnDestroy {
   private readonly deleteProgramUseCase = inject(DeleteProgramUseCase);
   private readonly listExpiredProgramPublicationsUseCase = inject(ListExpiredProgramPublicationsUseCase);
   private readonly listScheduleUseCase = inject(ListScheduleUseCase);
+  private readonly updateScheduleEntryUseCase = inject(UpdateScheduleEntryUseCase);
   private readonly removeProgramEntryUseCase = inject(RemoveProgramEntryUseCase);
   private readonly generatePlayerTokenUseCase = inject(GenerateProgramPlayerTokenUseCase);
   private readonly toastService = inject(ToastService);
@@ -53,6 +60,26 @@ export class ProgramsPage implements OnInit, OnDestroy {
   modal = signal(false);
   previewOpen = signal(false);
   previewEntry = signal<Program['entries'][number] | null>(null);
+  editingSchedule = signal<ScheduleEntry | null>(null);
+  editingPublication = computed<Publication | null>(() => {
+    const schedule = this.editingSchedule();
+    const entry = this.selected()?.entries.find(item => item.publicationId === schedule?.publicationId);
+    if (!schedule || !entry) return null;
+    return {
+      id: entry.publicationId,
+      title: entry.publicationTitle,
+      content: entry.publicationContent,
+      type: entry.publicationType,
+      status: entry.publicationStatus,
+      displaySeconds: entry.displaySeconds,
+      originalDurationSeconds: entry.originalDurationSeconds,
+      linkUrl: entry.linkUrl,
+      mediaId: entry.mediaFileId,
+    };
+  });
+  scheduleEditForm = signal<CalendarEntryForm>(emptyCalendarEntryForm(null));
+  scheduleEditError = signal('');
+  scheduleEditSaving = signal(false);
   today = currentBusinessDate();
   currentBusinessTime = signal(currentBusinessTime());
   generatingToken = signal(false);
@@ -66,15 +93,36 @@ export class ProgramsPage implements OnInit, OnDestroy {
   deleting = signal(false);
   private readonly copiedLinkTimer: { value: ReturnType<typeof setTimeout> | null } = { value: null };
   readonly programSchedules = this.scheduleState.programSchedules;
+  readonly emptyScheduleEntries: ScheduleEntry[] = [];
   readonly expiredPublicationIds = this.scheduleState.expiredPublicationIds;
   readonly expiredPublicationError = this.scheduleState.expiredPublicationError;
   readonly programScheduleLoading = this.scheduleState.programScheduleLoading;
   readonly programScheduleError = this.scheduleState.programScheduleError;
   private scheduleStatusTimer: ReturnType<typeof setInterval> | null = null;
-  previewItems = computed<ProgramPreviewItem[]>(() => (this.selected()?.entries ?? []).map(entry =>
-    programPreviewItem(entry, nextProgramSchedule(this.upcomingSchedules(), entry.publicationId), this.formatDate)));
   upcomingSchedules = computed(() =>
     upcomingProgramSchedules(this.programSchedules(), this.today, this.currentBusinessTime()));
+  readonly nextScheduleByPublicationId = computed(() => {
+    const schedules = new Map<number, ScheduleEntry>();
+    for (const schedule of this.upcomingSchedules()) {
+      if (!schedules.has(schedule.publicationId)) schedules.set(schedule.publicationId, schedule);
+    }
+    return schedules;
+  });
+  nextScheduleFor = (publicationId: number): ScheduleEntry | undefined =>
+    this.nextScheduleByPublicationId().get(publicationId);
+  scheduleLabelFor = (schedule: ScheduleEntry | undefined): string =>
+    nextProgramScheduleLabel(schedule, this.formatDate);
+  previewItems = computed<ProgramPreviewItem[]>(() => (this.selected()?.entries ?? []).map(entry =>
+    programPreviewItem(entry, this.nextScheduleFor(entry.publicationId), this.formatDate)));
+  readonly scheduleEditPrograms = computed(() => {
+    const programId = this.editingSchedule()?.programId;
+    const program = this.programs().find(item => item.id === programId);
+    return program ? [program] : [];
+  });
+  readonly scheduleEditPublications = computed(() => {
+    const publication = this.editingPublication();
+    return publication ? [publication] : [];
+  });
   playerToken = signal<string | null>(null);
   // 𓆟 Inicializa o componente e prepara os dados necessários para a tela. 𓆟
   ngOnInit(): void {
@@ -133,9 +181,82 @@ export class ProgramsPage implements OnInit, OnDestroy {
       });
     }
   }
-  // 𓆟 Avança para agendamento rótulo for. 𓆟
-  nextScheduleLabelFor = (publicationId: number): string =>
-    nextProgramScheduleLabel(nextProgramSchedule(this.upcomingSchedules(), publicationId), this.formatDate);
+  editSchedule(schedule: ScheduleEntry): void {
+    const program = this.selected();
+    const entry = program?.entries.find(item => item.publicationId === schedule.publicationId);
+    if (!program || !entry || schedule.programId !== program.id) {
+      this.error.set('Não foi possível localizar o conteúdo para editar este agendamento.');
+      return;
+    }
+
+    this.error.set('');
+    this.scheduleEditError.set('');
+    this.editingSchedule.set(schedule);
+    this.scheduleEditForm.set(calendarEntryForm(schedule));
+  }
+
+  closeScheduleEdit(): void {
+    if (this.scheduleEditSaving()) return;
+    this.editingSchedule.set(null);
+    this.scheduleEditError.set('');
+  }
+
+  saveScheduleEdit(): void {
+    const schedule = this.editingSchedule();
+    const program = this.selected();
+    if (!schedule || !program || this.scheduleEditSaving()) return;
+
+    const form = this.scheduleEditForm();
+    const validationError = calendarEntryValidationError(schedule.date, form);
+    if (validationError) {
+      this.scheduleEditError.set(validationError);
+      return;
+    }
+    if (form.programId !== program.id) {
+      this.scheduleEditError.set('Selecione a programação atual antes de salvar.');
+      return;
+    }
+
+    this.scheduleEditError.set('');
+    this.scheduleEditSaving.set(true);
+    this.updateScheduleEntryUseCase.execute(schedule.id, {
+      programId: form.programId,
+      startTime: form.startTime,
+      endTime: form.endTime,
+      turnSeconds: form.turnSeconds ?? undefined,
+    }).subscribe({
+      next: () => {
+        this.scheduleEditSaving.set(false);
+        this.closeScheduleEdit();
+        this.loadProgramSchedule(program.id);
+        this.toastService.show('Agendamento atualizado');
+      },
+      error: error => {
+        this.scheduleEditSaving.set(false);
+        this.scheduleEditError.set(errorMessage(error));
+      },
+    });
+  }
+
+  readonly scheduleTitleFor = (entry: ScheduleEntry): string =>
+    this.editingPublication()?.title ?? `Conteúdo ${entry.publicationId}`;
+  readonly scheduleProgramNameFor = (programId: number | null): string =>
+    this.programs().find(program => program.id === programId)?.name ?? 'Sem programação';
+  readonly schedulePublicationTitle = (publicationId: number | null): string => {
+    const publication = this.editingPublication();
+    return publication?.id === publicationId ? publication.title : 'Conteúdo selecionado';
+  };
+  readonly schedulePublicationOf = (publicationId: number): Publication | undefined => {
+    const publication = this.editingPublication();
+    return publication?.id === publicationId ? publication : undefined;
+  };
+  readonly canRemoveScheduleEntry = (entry: ScheduleEntry): boolean => {
+    const now = new Date();
+    const today = currentBusinessDate(now);
+    if (entry.date < today) return false;
+    if (entry.date > today) return true;
+    return toMinutes(entry.endTime) > toMinutes(currentBusinessTime(now));
+  };
   // 𓆟 Verifica se todos itens expirado. 𓆟
   allEntriesExpired(program: Program): boolean { return this.scheduleState.allEntriesExpired(program); }
   // 𓆟 Monta o endereço público do player a partir do token do programa. 𓆟

@@ -2,7 +2,6 @@
 // 𓆟 Reúne operações de apresentação de auth.state usadas pelas páginas e componentes do frontend. 𓆟
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Router } from '@angular/router';
 import { Observable, catchError, map, of, tap } from 'rxjs';
 import { LoginWithOthubUseCase, LogoutUseCase, GetCurrentUserUseCase } from '@application/auth/auth.usecases';
 import { ProgramPlayerTokenStore, SessionStore } from '@domain/auth/auth.repository';
@@ -16,7 +15,6 @@ export class AuthState {
   private meUC = inject(GetCurrentUserUseCase);
   private store = inject(SessionStore);
   private programPlayerTokens = inject(ProgramPlayerTokenStore);
-  private router = inject(Router);
 
   readonly user = signal<User | null>(null);
   readonly isAdmin = computed(() => isAdmin(this.user()));
@@ -73,7 +71,7 @@ export class AuthState {
     this.logoutUC.execute();
     this.user.set(null);
     this.restoreError.set('');
-    this.router.navigate(['/login']);
+    window.location.replace('https://othub.officetotal.com.br/othub');
   }
 }
 // 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟

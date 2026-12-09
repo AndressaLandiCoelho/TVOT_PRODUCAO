@@ -12,28 +12,24 @@ import { PublicationSelectionItemComponent } from './publication-selection-item.
   imports: [FormsModule, IconComponent, PublicationSelectionItemComponent],
   styles: [':host { display: flex; min-height: 0; flex: 1; flex-direction: column; }'],
   template: `
-    <div class="add-content-library-head"><div><strong>Conteúdos publicados</strong></div></div>
-    <div class="add-content-filters" role="search">
-      <label class="search-field search-field--icon">
-        <app-icon name="search" [size]="17"/>
-        <input class="input" type="search" aria-label="Buscar conteúdo por título" placeholder="Buscar por título"
-          [ngModel]="search()" [ngModelOptions]="{ standalone: true }" (ngModelChange)="search.set($event)">
-      </label>
-      <select class="input" aria-label="Filtrar por formato"
-        [ngModel]="typeFilter()" [ngModelOptions]="{ standalone: true }" (ngModelChange)="typeFilter.set($event)">
-        <option value="ALL">Todos os formatos</option>
-        <option value="IMAGE">Imagem</option>
-        <option value="VIDEO">Vídeo</option>
-        <option value="LINK">Link</option>
-        <option value="MESSAGE">Mensagem</option>
-      </select>
-    </div>
-    <div class="add-content-meta">
-      <span class="add-content-count" aria-live="polite">
-        <strong>{{ filteredPublications().length }}</strong>
-        @if (filteredPublications().length === 1) { resultado } @else { resultados }
-      </span>
-      <span class="add-content-hint">Selecione um ou mais itens</span>
+    <div class="add-content-context">
+      <ng-content select="[picker-context-fields]"/>
+      <div class="add-content-filters" role="search">
+        <label class="search-field search-field--icon">
+          <app-icon name="search" [size]="17"/>
+          <input class="input" type="search" aria-label="Buscar conteúdo por título" placeholder="Buscar por título"
+            [ngModel]="search()" [ngModelOptions]="{ standalone: true }" (ngModelChange)="search.set($event)">
+        </label>
+        <select class="input" aria-label="Filtrar por formato"
+          [ngModel]="typeFilter()" [ngModelOptions]="{ standalone: true }" (ngModelChange)="typeFilter.set($event)">
+          <option value="ALL">Todos os formatos</option>
+          <option value="IMAGE">Imagem</option>
+          <option value="VIDEO">Vídeo</option>
+          <option value="LINK">Link</option>
+          <option value="MESSAGE">Mensagem</option>
+        </select>
+      </div>
+      <ng-content select="[picker-context-program]"/>
     </div>
     @if (loading()) {
       <div class="add-content-empty empty-state" role="status"><strong>Carregando conteúdos publicados…</strong></div>

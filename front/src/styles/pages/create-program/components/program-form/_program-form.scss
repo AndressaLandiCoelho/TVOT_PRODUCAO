@@ -46,17 +46,9 @@
 .program-create-copyright { color: var(--muted); font-size: 9px; }
 .program-create-actions { display: flex; align-items: center; gap: 8px; }
 .program-created-notice { display: flex; flex-direction: column; gap: 4px; }
-.calendar-program-options { display: flex; flex-wrap: wrap; gap: 7px; padding: 10px 20px; border-bottom: 1px solid var(--border-subtle); }
-.calendar-program-option { display: inline-flex; min-height: 32px; align-items: center; gap: 7px; padding: 5px 10px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; color: #4a5363; font-size: 11px; }
-.calendar-program-option.selected { border-color: var(--blue); color: var(--blue); background: #edf2ff; }
-.calendar-program-option:disabled { opacity: .6; }
-.add-content-context { grid-template-columns: minmax(0, 1fr); }
 .add-content-period-heading { display: flex; flex-direction: column; gap: 3px; }
 .add-content-period-heading strong { color: #303849; font-size: 12px; font-weight: 650; }
 .add-content-period-heading small { color: #78859b; font-size: 10px; }
-
-.calendar-program-empty { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--border-subtle); color: var(--muted); font-size: 11px; }
-.calendar-program-empty p { margin: 0; }
 
 @media (max-width: 900px) {
   .program-create-form { grid-template-columns: minmax(0, 1fr) 210px; gap: 0 14px; }

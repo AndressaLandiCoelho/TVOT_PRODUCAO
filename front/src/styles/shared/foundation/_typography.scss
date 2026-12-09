@@ -6,7 +6,7 @@
 .main app-calendar .day .num { font-size: 11px; }
 .main app-calendar .day-event, .main app-calendar .day-more { font-size: 10px; }
 .main .modal-head { font-size: 12px; }
-.main :is(.add-content-subtitle, .add-content-count, .add-content-info strong, .add-content-status) { font-size: 11px; }
+.main :is(.add-content-subtitle, .add-content-info strong, .add-content-status) { font-size: 11px; }
 
 @media (max-width: 800px) {
   .sidebar-resize-handle { display: none; }

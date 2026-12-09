@@ -76,6 +76,7 @@ app-modal.confirm-action--stacked .backdrop { z-index: 1103; }
   border-bottom: 1px solid var(--border-subtle);
 }
 .day-post-card:last-child { border-bottom: 0; }
+.day-posts-list app-publication-list-card:not(:last-child) .day-post-card { border-bottom: 1px solid var(--border-subtle); }
 .day-post-thumb { width: 38px; height: 31px; }
 .day-post-copy { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
 .day-post-title-row { display: flex; min-width: 0; align-items: center; gap: 6px; }

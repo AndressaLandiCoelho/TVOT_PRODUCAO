@@ -3,14 +3,15 @@
 import { Component, OnChanges, SimpleChanges, computed, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Program } from '@domain/program/program.entity';
+import { ScheduleEntry } from '@domain/schedule/schedule.entity';
 import { IconComponent } from '../shared/icon.component';
-import { ProgramPublicationRowComponent } from './program-publication-row.component';
+import { PublicationListCardComponent } from '../publication/publication-list-card.component';
 
 type ProgramEntry = Program['entries'][number];
 
 @Component({
   selector: 'app-program-sequence',
-  imports: [FormsModule, IconComponent, ProgramPublicationRowComponent],
+  imports: [FormsModule, IconComponent, PublicationListCardComponent],
   template: `
     <section class="program-sequence" aria-label="Sequência de conteúdo">
       <label class="search-field program-sequence-search">
@@ -18,19 +19,35 @@ type ProgramEntry = Program['entries'][number];
         <input class="input" type="search" placeholder="Buscar conteúdo nesta programação" aria-label="Buscar conteúdo agendado"
           [ngModel]="search()" (ngModelChange)="search.set($event)">
       </label>
-      <div class="program-sequence-table-head" aria-hidden="true">
-        <span>Ordem</span><span>Conteúdo</span><span>Tipo</span><span>Visualizar</span><span>Excluir</span>
-      </div>
       <div class="program-sequence-list">
-        @for (item of filteredEntries(); track item.entry.id) {
-          <app-program-publication-row
-            [position]="item.position"
-            [title]="item.entry.publicationTitle"
-            [type]="item.entry.publicationType"
-            [mediaId]="item.entry.mediaFileId"
-            [detailLabel]="nextScheduleLabelFor()(item.entry.publicationId)"
-            (previewRequested)="previewRequested.emit(item.entry)"
-            (removeRequested)="removeRequested.emit(item.entry)"/>
+        @for (entry of filteredEntries(); track entry.id) {
+          @let schedule = nextScheduleFor()(entry.publicationId);
+          <app-publication-list-card
+            [programId]="programId()"
+            [programName]="programName()"
+            [title]="entry.publicationTitle"
+            [type]="entry.publicationType"
+            [mediaId]="entry.mediaFileId"
+            [detailLabel]="entry.publicationType === 'MESSAGE' ? 'Fixa durante o horário agendado' : ''"
+            [secondaryDetailLabel]="scheduleLabelFor()(schedule)">
+            <button publication-card-action type="button" class="icon-btn day-post-view"
+              [attr.aria-label]="'Visualizar ' + entry.publicationTitle" title="Visualizar"
+              (click)="previewRequested.emit(entry)">
+              <app-icon name="eye" [size]="17"/>
+            </button>
+            @if (schedule; as nextSchedule) {
+              <button publication-card-action type="button" class="icon-btn day-post-edit"
+                [attr.aria-label]="'Editar agendamento de ' + entry.publicationTitle" title="Editar agendamento"
+                (click)="editRequested.emit(nextSchedule)">
+                <app-icon name="edit" [size]="16"/>
+              </button>
+            }
+            <button publication-card-action type="button" class="icon-btn danger day-post-remove"
+              [attr.aria-label]="'Remover ' + entry.publicationTitle + ' da programação'" title="Excluir"
+              (click)="removeRequested.emit(entry)">
+              <app-icon name="trash" [size]="17"/>
+            </button>
+          </app-publication-list-card>
         } @empty {
           @if (expiredPublicationError()) {
             <div class="program-sequence-empty" role="alert">
@@ -68,14 +85,17 @@ type ProgramEntry = Program['entries'][number];
 })
 export class ProgramSequenceComponent implements OnChanges {
   readonly programId = input.required<number>();
+  readonly programName = input.required<string>();
   readonly entries = input.required<ProgramEntry[]>();
   readonly expiredPublicationIds = input<number[] | null>(null);
   readonly expiredPublicationError = input('');
-  readonly nextScheduleLabelFor = input.required<(publicationId: number) => string>();
+  readonly nextScheduleFor = input.required<(publicationId: number) => ScheduleEntry | undefined>();
+  readonly scheduleLabelFor = input.required<(schedule: ScheduleEntry | undefined) => string>();
   readonly allEntriesExpired = input(false);
   readonly addRequested = output<void>();
   readonly refreshExpiredRequested = output<void>();
   readonly previewRequested = output<ProgramEntry>();
+  readonly editRequested = output<ScheduleEntry>();
   readonly removeRequested = output<ProgramEntry>();
   readonly search = signal('');
 
@@ -94,8 +114,7 @@ export class ProgramSequenceComponent implements OnChanges {
       .filter(entry => !query ||
         `${entry.publicationTitle} ${entry.publicationType} ${entry.publicationContent ?? ''}`
           .toLocaleLowerCase()
-          .includes(query))
-      .map((entry, index) => ({ entry, position: index + 1 }));
+          .includes(query));
   });
 }
 // 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟

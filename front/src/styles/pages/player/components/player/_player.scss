@@ -105,10 +105,10 @@
   to { filter: blur(84px) saturate(48%) hue-rotate(360deg); }
 }
 .player-stage > img, .player-stage > video, .player-stage > iframe { position: absolute; inset: 0; }
-.player-image-enter { z-index: 2; will-change: opacity, transform; animation: player-image-in 1400ms cubic-bezier(.45, 0, .55, 1) both; }
-.player-image-leave { z-index: 1; will-change: opacity, transform; animation: player-image-out 1400ms cubic-bezier(.45, 0, .55, 1) both; }
-@keyframes player-image-in { from { opacity: 0; transform: scale(1.025); } to { opacity: 1; transform: scale(1); } }
-@keyframes player-image-out { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.012); } }
+.player-image-enter { z-index: 1; will-change: opacity; animation: player-image-in 2600ms ease-in-out both; }
+.player-image-leave { z-index: 2; will-change: opacity; animation: player-image-out 2600ms ease-in-out both; }
+@keyframes player-image-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes player-image-out { from { opacity: 1; } to { opacity: 0; } }
 .player-idle { height: 100%; display: flex; flex-direction: column; gap: 16px; align-items: center; justify-content: center; }
 .player > app-message-band { position: absolute; z-index: 3; right: clamp(16px, 3vw, 56px); bottom: clamp(16px, 3vh, 32px); left: clamp(16px, 3vw, 56px); width: auto; height: clamp(130px, 20vh, 240px); }
 .player > app-message-band.clock-only { right: auto; width: clamp(88px, 9vw, 136px); height: clamp(88px, 9vw, 136px); }

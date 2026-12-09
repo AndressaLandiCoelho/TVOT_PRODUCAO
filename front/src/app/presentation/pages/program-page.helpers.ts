@@ -21,14 +21,6 @@ export function upcomingProgramSchedules(entries: ScheduleEntry[], today: string
     .sort((a, b) => (a.date + a.startTime).localeCompare(b.date + b.startTime));
 }
 
-// 𓆟 Encontra o próximo agendamento correspondente à publicação informada. 𓆟
-export function nextProgramSchedule(
-  schedules: ScheduleEntry[],
-  publicationId: number,
-): ScheduleEntry | undefined {
-  return schedules.find(entry => entry.publicationId === publicationId);
-}
-
 // 𓆟 Formata os detalhes do próximo agendamento para exibição. 𓆟
 export function nextProgramScheduleLabel(
   schedule: ScheduleEntry | undefined,

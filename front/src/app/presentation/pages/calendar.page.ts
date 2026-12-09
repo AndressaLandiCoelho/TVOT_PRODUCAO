@@ -10,7 +10,7 @@ import {
 import { Publication } from '@domain/publication/publication.entity';
 import { Program } from '@domain/program/program.entity';
 import { monthGrid } from '@domain/schedule/calendar';
-import { NewScheduleEntry, ScheduleEntry } from '@domain/schedule/schedule.entity';
+import { ScheduleEntry } from '@domain/schedule/schedule.entity';
 import { currentBusinessDate, currentBusinessTime, datesBetweenInclusive, missingScheduleEntries, toMinutes } from '@domain/schedule/schedule.rules';
 import { errorMessage } from '@presentation/core/error-message';
 import { completedScheduleMessage } from '@presentation/core/schedule-error-message';
@@ -21,15 +21,15 @@ import {
 import { ToastService } from '@presentation/core/toast.service';
 import { formatDate, longDate } from '@presentation/core/format';
 import { ConfirmActionComponent } from '@presentation/ui/shared/confirm-action.component';
-import { CalendarAddContentDialogComponent } from '@presentation/ui/calendar/calendar-add-content-dialog.component';
 import { CalendarDayPostsDialogComponent } from '@presentation/ui/calendar/calendar-day-posts-dialog.component';
 import { CalendarMonthViewComponent } from '@presentation/ui/calendar/calendar-month-view.component';
 import { CalendarEntryDialogComponent, type CalendarEntryForm } from '@presentation/ui/calendar/calendar-entry-dialog.component';
+import { AddContentDialogComponent } from '@presentation/ui/publication/add-content-dialog.component';
 import { calendarEntryForm, calendarEntryValidationError, emptyCalendarEntryForm } from './calendar.page.helpers';
 
 @Component({
   selector: 'app-calendar',
-  imports: [ConfirmActionComponent, CalendarAddContentDialogComponent, CalendarDayPostsDialogComponent, CalendarMonthViewComponent, CalendarEntryDialogComponent],
+  imports: [ConfirmActionComponent, AddContentDialogComponent, CalendarDayPostsDialogComponent, CalendarMonthViewComponent, CalendarEntryDialogComponent],
   templateUrl: './calendar.page.html',
 })
 export class CalendarPage implements OnInit {
@@ -53,12 +53,9 @@ export class CalendarPage implements OnInit {
   editing = signal<ScheduleEntry | null>(null);
   pendingRemoval = signal<ScheduleEntry | null>(null);
   addContentDate = signal<string | null>(null);
-  addingContents = signal(false);
-  addContentError = signal('');
   error = signal('');
   loadError = signal('');
   loadingEntries = signal(false);
-  addProgress = signal({ completed: 0, total: 0 });
   reviewingEntry = signal(false);
   form: CalendarEntryForm = emptyCalendarEntryForm(this.selected());
 
@@ -107,59 +104,20 @@ export class CalendarPage implements OnInit {
   // 𓆟 Adiciona conteúdo. 𓆟
   addContent(date: string): void {
     if (this.isPast(date)) return;
-    this.addContentDate.set(date); this.addContentError.set('');
+    this.addContentDate.set(date);
   }
   // 𓆟 Fecha add conteúdo. 𓆟
   closeAddContent(): void {
-    if (this.addingContents()) return;
-    this.addContentDate.set(null); this.addContentError.set('');
+    this.addContentDate.set(null);
   }
   toMinutes = toMinutes;
   // 𓆟 Obtém a publicação correspondente ao identificador informado. 𓆟
   publicationOf = (id: number): Publication | undefined => this.publicationsById().get(id);
   // 𓆟 Obtém o nome do programa ou informa que não há programação associada. 𓆟
   programName = (id: number | null): string => this.programsById().get(id ?? -1) ?? 'Sem programação';
-  // 𓆟 Agenda selecionado conteúdo. 𓆟
-  scheduleSelectedContent(tasks: NewScheduleEntry[]): void {
-    this.addContentError.set('');
-    if (!tasks.length) {
-      this.addingContents.set(false);
-      this.addContentDate.set(null);
-      this.toast.show('Conteúdos já agendados neste período e horário.');
-      return;
-    }
-
-    this.addingContents.set(true);
-    let created = 0;
-    this.addProgress.set({ completed: 0, total: tasks.length });
-    this.scheduleEntriesUseCase.execute({ tasks }).subscribe(scheduleEntriesObserver({
-      started: total => this.addProgress.set({ completed: 0, total }),
-      progress: event => {
-        created = event.completed;
-        this.addProgress.set({ completed: event.completed, total: event.total });
-        this.entries.update(entries => [...entries, event.entry]);
-      },
-      error: error => {
-        this.addingContents.set(false);
-        this.addContentError.set(errorMessage(error));
-      },
-      scheduleError: error => {
-        this.addingContents.set(false);
-        const failed = error.task;
-        const title = this.publicationTitle(failed.publicationId);
-        const dateLabel = this.formatDate(failed.date);
-        const programLabel = this.programName(failed.programId);
-        const partial = completedScheduleMessage(created);
-        this.addContentError.set(`${errorMessage(error.originalError)} Falha ao agendar “${title}” em ${programLabel}, ${dateLabel}.${partial} Os agendamentos concluídos foram mantidos; tente novamente.`);
-      },
-      complete: () => {
-        this.addingContents.set(false);
-        this.addContentDate.set(null);
-        let createdLabel = 'agendamentos criados';
-        if (created === 1) createdLabel = 'agendamento criado';
-        this.toast.show(`${created} ${createdLabel}.`);
-      },
-    }));
+  // 𓆟 Atualiza a programação após adicionar conteúdos pelo diálogo compartilhado. 𓆟
+  updateProgram(program: Program): void {
+    this.programs.update(programs => programs.map(item => item.id === program.id ? program : item));
   }
   // 𓆟 Agenda dia. 𓆟
   scheduleDay(date: string): void { this.selected.set(null); this.addContent(date); }

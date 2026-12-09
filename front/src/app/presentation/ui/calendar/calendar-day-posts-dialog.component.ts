@@ -5,16 +5,15 @@ import { FormsModule } from '@angular/forms';
 import { Publication } from '@domain/publication/publication.entity';
 import { ScheduleEntry } from '@domain/schedule/schedule.entity';
 import { currentBusinessTime, toMinutes } from '@domain/schedule/schedule.rules';
+import { programColor as getProgramColor } from '@presentation/formatters/program-color';
 import { ContentPreviewComponent } from '../shared/content-preview.component';
 import { IconComponent } from '../shared/icon.component';
 import { ModalComponent } from '../shared/modal.component';
-import { SecureMediaComponent } from '../shared/secure-media.component';
-
-const PROGRAM_COLORS = ['#159a72', '#dc8a28', '#4b78dc', '#a653be', '#d55252'];
+import { PublicationListCardComponent } from '../publication/publication-list-card.component';
 
 @Component({
   selector: 'app-calendar-day-posts-dialog',
-  imports: [FormsModule, ContentPreviewComponent, IconComponent, ModalComponent, SecureMediaComponent],
+  imports: [FormsModule, ContentPreviewComponent, IconComponent, ModalComponent, PublicationListCardComponent],
   template: `
     <app-modal class="calendar-modal" title="Conteúdos agendados" [subtitle]="dateLabel()" (closed)="closed.emit()">
       <div class="day-posts-dialog">
@@ -82,32 +81,28 @@ const PROGRAM_COLORS = ['#159a72', '#dc8a28', '#4b78dc', '#a653be', '#d55252'];
             @for (entry of visibleEntries(); track entry.id) {
               @let canRemoveEntry = canRemoveScheduleEntry()(entry);
               @let publication = publicationOf(entry.publicationId);
-              <article class="day-post-card" role="listitem">
-                <span class="day-post-thumb media-thumb"><app-secure-media [mediaId]="publication?.mediaId ?? null" [type]="publication?.type ?? 'IMAGE'"/></span>
-                <span class="day-post-copy">
-                  <span class="day-post-title-row">
-                    <strong>{{ titleFor()(entry) }}</strong>
-                    <span class="day-post-program"><i [style.background]="programColor(entry.programId)"></i>{{ programNameFor()(entry.programId) }}</span>
-                  </span>
-                  <small class="day-post-meta">{{ entry.startTime }}–{{ entry.endTime }} · {{ entryDuration(entry) }}</small>
-                </span>
-                <div class="day-post-actions">
-                  <button class="icon-btn day-post-view" type="button" [attr.aria-label]="'Visualizar ' + titleFor()(entry)" title="Visualizar conteúdo" (click)="previewEntry.set(entry)">
+              <app-publication-list-card
+                [title]="titleFor()(entry)"
+                [programId]="entry.programId"
+                [programName]="programNameFor()(entry.programId)"
+                [type]="publication?.type ?? 'IMAGE'"
+                [mediaId]="publication?.mediaId ?? null"
+                [detailLabel]="entry.startTime + '–' + entry.endTime + ' · ' + entryDuration(entry)">
+                  <button publication-card-action class="icon-btn day-post-view" type="button" [attr.aria-label]="'Visualizar ' + titleFor()(entry)" title="Visualizar conteúdo" (click)="previewEntry.set(entry)">
                     <app-icon name="eye" [size]="16"/>
                   </button>
                   @if (canAddContent()) {
-                    <button class="icon-btn day-post-edit" type="button" [attr.aria-label]="'Editar agendamento de ' + titleFor()(entry)" title="Editar agendamento" (click)="editRequested.emit(entry)">
+                    <button publication-card-action class="icon-btn day-post-edit" type="button" [attr.aria-label]="'Editar agendamento de ' + titleFor()(entry)" title="Editar agendamento" (click)="editRequested.emit(entry)">
                       <app-icon name="edit" [size]="16"/>
                     </button>
                   }
-                  <button class="icon-btn danger day-post-remove" type="button" [disabled]="!canRemoveEntry"
+                  <button publication-card-action class="icon-btn danger day-post-remove" type="button" [disabled]="!canRemoveEntry"
                     [attr.aria-label]="canRemoveEntry ? 'Remover agendamento de ' + titleFor()(entry) : 'Agendamento passado não pode ser removido'"
                     [title]="canRemoveEntry ? 'Remover agendamento' : 'Agendamento passado não pode ser removido'"
                     (click)="removeRequested.emit(entry)">
                     <app-icon name="trash" [size]="17"/>
                   </button>
-                </div>
-              </article>
+              </app-publication-list-card>
             } @empty {
               <div class="day-posts-empty empty-state">
                 <strong>
@@ -275,8 +270,7 @@ export class CalendarDayPostsDialogComponent implements OnChanges {
 
   // 𓆟 Escolhe a cor associada ao programa para distingui-lo no calendário. 𓆟
   programColor(programId: number | null): string {
-    if (programId === null) return '#8592a8';
-    return PROGRAM_COLORS[Math.abs(programId) % PROGRAM_COLORS.length];
+    return getProgramColor(programId);
   }
 
   // 𓆟 Formata a duração da entrada para exibição no diálogo. 𓆟

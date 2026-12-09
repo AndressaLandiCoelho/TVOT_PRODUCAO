@@ -74,17 +74,14 @@
         (confirmed)="confirmRemove(entry)"/>
     }
     @if (addContentDate(); as date) {
-      <app-calendar-add-content-dialog
-        [date]="date"
-        [today]="today"
+      <app-add-content-dialog
+        [open]="true"
+        [program]="null"
         [programs]="programs()"
-        [programsById]="programsById()"
-        [publicationsById]="publicationsById()"
-        [entries]="entries()"
-        [busy]="addingContents()"
-        [failureMessage]="addContentError()"
-        [progress]="addProgress()"
+        [defaultDate]="date"
+        [today]="today"
         (closed)="closeAddContent()"
-        (scheduleRequested)="scheduleSelectedContent($event)"/>
+        (programUpdated)="updateProgram($event)"
+        (refreshRequested)="load()"/>
     }
 <!-- 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 -->
