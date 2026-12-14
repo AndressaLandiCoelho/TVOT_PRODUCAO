@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Implementa a integração de program-player-token com os serviços externos e a infraestrutura do frontend. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Implementa a integração de program-player-token com os serviços externos e a infraestrutura do frontend.
 import { Injectable } from '@angular/core';
 import { ProgramPlayerTokenStore } from '@domain/auth/auth.repository';
 
@@ -20,4 +20,4 @@ export class LocalProgramPlayerTokenStore extends ProgramPlayerTokenStore {
     return `office-total.program-player-token.${userId}.${programId}`;
   }
 }
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

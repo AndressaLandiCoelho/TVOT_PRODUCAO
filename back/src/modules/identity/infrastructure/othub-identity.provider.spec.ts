@@ -1,3 +1,6 @@
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Testa a integracao do provedor de identidade OTHub.
+
 import { ConfigService } from '@nestjs/config';
 import { ServiceUnavailableException } from '@nestjs/common';
 import { UnauthorizedError } from '../../../shared/domain/errors';
@@ -55,3 +58,5 @@ describe('OthubIdentityProvider', () => {
     await expect(provider.authenticate('hub-access-token')).rejects.toBeInstanceOf(ServiceUnavailableException);
   });
 });
+
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

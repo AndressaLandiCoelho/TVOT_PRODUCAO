@@ -1,5 +1,5 @@
-/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */
-/* 𓆟 Define os estilos SCSS de player, organizando a apresentação visual dessa parte da interface. 𓆟 */
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Define os estilos SCSS de player, organizando a apresentação visual dessa parte da interface.
 /* ---------- player de TV ---------- */
 .player { position: fixed; inset: 0; display: flex; flex-direction: column; background: #000; color: #fff; overflow: hidden;
   img, video, iframe { width: 100%; height: 100%; border: 0; object-fit: contain; background: #000; display: block; } }
@@ -37,6 +37,21 @@
   color: #fff;
   background: rgba(115, 34, 34, .88);
   font-size: 11px;
+}
+.player-image-error {
+  position: absolute;
+  z-index: 4;
+  top: max(16px, env(safe-area-inset-top));
+  left: 50%;
+  max-width: min(420px, calc(100vw - 32px));
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: var(--radius-control);
+  color: #fff;
+  background: rgba(115, 34, 34, .88);
+  font-size: 11px;
+  transform: translateX(-50%);
 }
 .player-stage { position: absolute; inset: 0; min-height: 0; overflow: hidden; }
 .player-stage--idle {
@@ -105,6 +120,7 @@
   to { filter: blur(84px) saturate(48%) hue-rotate(360deg); }
 }
 .player-stage > img, .player-stage > video, .player-stage > iframe { position: absolute; inset: 0; }
+.player-stage > iframe.player-link-preload { visibility: hidden; pointer-events: none; }
 .player-image-enter { z-index: 1; will-change: opacity; animation: player-image-in 2600ms ease-in-out both; }
 .player-image-leave { z-index: 2; will-change: opacity; animation: player-image-out 2600ms ease-in-out both; }
 @keyframes player-image-in { from { opacity: 0; } to { opacity: 1; } }
@@ -144,4 +160,4 @@
     animation-direction: normal, alternate;
   }
 }
-/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Implementa os casos de uso de programa, coordenando as operações da aplicação a partir dos contratos de domínio. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Implementa os casos de uso de programa, coordenando as operações da aplicação a partir dos contratos de domínio.
 import { Injectable, inject } from '@angular/core';
 import { ProgramRepository } from '@domain/program/program.repository';
 
@@ -51,4 +51,4 @@ export class DeleteProgramUseCase {
   // 𓆟 Executa o caso de uso que exclui um programa. 𓆟
   execute(id: number) { return this.repository.delete(id); }
 }
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

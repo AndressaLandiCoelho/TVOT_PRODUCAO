@@ -1,5 +1,5 @@
-/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */
-/* 𓆟 Define os estilos SCSS de publication-layout, organizando a apresentação visual dessa parte da interface. 𓆟 */
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Define os estilos SCSS de publication-layout, organizando a apresentação visual dessa parte da interface.
 @media (min-width: 651px) {
   .main:has(> app-publications) {
     display: flex;
@@ -222,4 +222,4 @@
   .main app-publications .tile { max-width: none; }
 }
 
-/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Define regras e operações de schedule.rules da camada de domínio do frontend. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Define regras e operações de schedule.rules da camada de domínio do frontend.
 import { NewScheduleEntry, ScheduleEntry } from './schedule.entity';
 
 const BUSINESS_TIME_ZONE = 'America/Sao_Paulo';
@@ -124,4 +124,4 @@ export function validateScheduleEntry(e: Partial<NewScheduleEntry>): string | nu
   }
   return null;
 }
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

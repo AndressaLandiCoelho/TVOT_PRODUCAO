@@ -1,9 +1,13 @@
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Implementa o armazenamento de midia no Amazon S3.
+
 import { DeleteObjectCommand, GetObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '../../../shared/infrastructure/prisma.service';
 import { MediaFile } from '../domain/media-file.entity';
 import { MediaMeta, MediaStorage } from '../domain/media-storage';
+import { Readable } from 'node:stream';
 
 @Injectable()
 export class S3MediaStorage extends MediaStorage implements OnModuleDestroy {
@@ -23,7 +27,12 @@ export class S3MediaStorage extends MediaStorage implements OnModuleDestroy {
     this.client.destroy();
   }
 
-  async save(input: { data: Buffer; mimeType: string; originalName: string }): Promise<number> {
+  async save(input: {
+    data: Buffer;
+    mimeType: string;
+    originalName: string;
+    tvRendition?: Buffer;
+  }): Promise<number> {
     const row = await this.prisma.mediaFile.create({
       data: {
         mimeType: input.mimeType,
@@ -42,6 +51,15 @@ export class S3MediaStorage extends MediaStorage implements OnModuleDestroy {
         ContentLength: input.data.length,
         ContentType: input.mimeType,
       }));
+      if (input.tvRendition) {
+        await this.client.send(new PutObjectCommand({
+          Bucket: this.bucket,
+          Key: this.tvRenditionObjectKey(row.id),
+          Body: input.tvRendition,
+          ContentLength: input.tvRendition.length,
+          ContentType: input.mimeType,
+        }));
+      }
       return row.id;
     } catch (uploadError) {
       const cleanupErrors: unknown[] = [];
@@ -49,6 +67,14 @@ export class S3MediaStorage extends MediaStorage implements OnModuleDestroy {
         await this.client.send(new DeleteObjectCommand({
           Bucket: this.bucket,
           Key: this.objectKey(row.id),
+        }));
+      } catch (error) {
+        cleanupErrors.push(error);
+      }
+      try {
+        await this.client.send(new DeleteObjectCommand({
+          Bucket: this.bucket,
+          Key: this.tvRenditionObjectKey(row.id),
         }));
       } catch (error) {
         cleanupErrors.push(error);
@@ -111,6 +137,74 @@ export class S3MediaStorage extends MediaStorage implements OnModuleDestroy {
     return data;
   }
 
+  async openRange(id: number, start: number, endInclusive: number): Promise<Readable> {
+    if (!Number.isInteger(start) || !Number.isInteger(endInclusive) || start < 0 || endInclusive < start) {
+      throw new Error('Intervalo de bytes inválido.');
+    }
+    const response = await this.client.send(new GetObjectCommand({
+      Bucket: this.bucket,
+      Key: this.objectKey(id),
+      Range: `bytes=${start}-${endInclusive}`,
+    }));
+    if (!response.Body) throw new Error(`O S3 retornou uma resposta sem conteúdo para a mídia ${id}.`);
+
+    if ('pipe' in response.Body) return response.Body as Readable;
+    if ('transformToWebStream' in response.Body) {
+      return Readable.fromWeb(response.Body.transformToWebStream() as never);
+    }
+    throw new Error(`O S3 retornou um corpo de streaming inválido para a mídia ${id}.`);
+  }
+
+  async readTvRendition(id: number): Promise<Buffer | null> {
+    try {
+      const response = await this.client.send(new GetObjectCommand({
+        Bucket: this.bucket,
+        Key: this.tvRenditionObjectKey(id),
+      }));
+      if (!response.Body) throw new Error(`O S3 retornou uma resposta sem conteúdo para a variante da mídia ${id}.`);
+      return Buffer.from(await response.Body.transformToByteArray());
+    } catch (error) {
+      if (isMissingS3Object(error)) return null;
+      throw error;
+    }
+  }
+
+  async openTvRendition(id: number): Promise<{ data: Readable; sizeBytes: number } | null> {
+    try {
+      const response = await this.client.send(new GetObjectCommand({
+        Bucket: this.bucket,
+        Key: this.tvRenditionObjectKey(id),
+      }));
+      if (!response.Body) throw new Error(`O S3 retornou uma resposta sem conteúdo para a variante da mídia ${id}.`);
+      const sizeBytes = response.ContentLength;
+      if (typeof sizeBytes !== 'number' || !Number.isInteger(sizeBytes) || sizeBytes < 0) {
+        throw new Error(`O S3 não retornou o tamanho da variante da mídia ${id}.`);
+      }
+
+      let data: Readable;
+      if ('pipe' in response.Body) data = response.Body as Readable;
+      else if ('transformToWebStream' in response.Body) {
+        data = Readable.fromWeb(response.Body.transformToWebStream() as never);
+      } else {
+        throw new Error(`O S3 retornou um corpo de streaming inválido para a variante da mídia ${id}.`);
+      }
+      return { data, sizeBytes };
+    } catch (error) {
+      if (isMissingS3Object(error)) return null;
+      throw error;
+    }
+  }
+
+  async storeTvRendition(id: number, data: Buffer, mimeType: string): Promise<void> {
+    await this.client.send(new PutObjectCommand({
+      Bucket: this.bucket,
+      Key: this.tvRenditionObjectKey(id),
+      Body: data,
+      ContentLength: data.length,
+      ContentType: mimeType,
+    }));
+  }
+
   async requestDeletion(id: number): Promise<void> {
     const row = await this.prisma.mediaFile.findUnique({
       where: { id },
@@ -141,10 +235,16 @@ export class S3MediaStorage extends MediaStorage implements OnModuleDestroy {
       data: { status: 'DELETING' },
     });
 
-    await this.client.send(new DeleteObjectCommand({
-      Bucket: this.bucket,
-      Key: this.objectKey(id),
-    }));
+    await Promise.all([
+      this.client.send(new DeleteObjectCommand({
+        Bucket: this.bucket,
+        Key: this.objectKey(id),
+      })),
+      this.client.send(new DeleteObjectCommand({
+        Bucket: this.bucket,
+        Key: this.tvRenditionObjectKey(id),
+      })),
+    ]);
     media.markDeleted();
     await this.prisma.mediaFile.deleteMany({ where: { id, status: 'DELETING' } });
   }
@@ -157,10 +257,16 @@ export class S3MediaStorage extends MediaStorage implements OnModuleDestroy {
     });
     if (rows.length === 0) return 0;
 
-    await Promise.all(rows.map(row => this.client.send(new DeleteObjectCommand({
-      Bucket: this.bucket,
-      Key: this.objectKey(row.id),
-    }))));
+    await Promise.all(rows.flatMap(row => [
+      this.client.send(new DeleteObjectCommand({
+        Bucket: this.bucket,
+        Key: this.objectKey(row.id),
+      })),
+      this.client.send(new DeleteObjectCommand({
+        Bucket: this.bucket,
+        Key: this.tvRenditionObjectKey(row.id),
+      })),
+    ]));
     await this.prisma.mediaFile.deleteMany({ where: { id: { in: rows.map(row => row.id) } } });
     return rows.length;
   }
@@ -199,10 +305,16 @@ export class S3MediaStorage extends MediaStorage implements OnModuleDestroy {
     });
     if (rows.length === 0) return 0;
 
-    await Promise.all(rows.map(row => this.client.send(new DeleteObjectCommand({
-      Bucket: this.bucket,
-      Key: this.objectKey(row.id),
-    }))));
+    await Promise.all(rows.flatMap(row => [
+      this.client.send(new DeleteObjectCommand({
+        Bucket: this.bucket,
+        Key: this.objectKey(row.id),
+      })),
+      this.client.send(new DeleteObjectCommand({
+        Bucket: this.bucket,
+        Key: this.tvRenditionObjectKey(row.id),
+      })),
+    ]));
     await this.prisma.mediaFile.deleteMany({ where: { id: { in: rows.map(row => row.id) } } });
     return rows.length;
   }
@@ -211,4 +323,15 @@ export class S3MediaStorage extends MediaStorage implements OnModuleDestroy {
     if (!Number.isInteger(id) || id < 1) throw new Error('ID de mídia inválido.');
     return this.prefix ? `${this.prefix}/${id}` : String(id);
   }
+
+  private tvRenditionObjectKey(id: number): string {
+    if (!Number.isInteger(id) || id < 1) throw new Error('ID de mídia inválido.');
+    return this.prefix ? `${this.prefix}/${id}.tv4k` : `${id}.tv4k`;
+  }
 }
+
+function isMissingS3Object(error: unknown): boolean {
+  return error instanceof Error && (error.name === 'NoSuchKey' || error.name === 'NotFound');
+}
+
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

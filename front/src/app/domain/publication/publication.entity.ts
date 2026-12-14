@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Define regras e operações de publicação da camada de domínio do frontend. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Define regras e operações de publicação da camada de domínio do frontend.
 export type PublicationType = 'IMAGE' | 'VIDEO' | 'LINK' | 'MESSAGE';
 export type PublicationStatus = string; // ex.: READY, PUBLISHED, ...
 export type PublicationContentStatus = 'DRAFT' | 'LIVE' | 'EXPIRED' | 'SCHEDULED';
@@ -83,4 +83,4 @@ export function validateNewPublication(p: NewPublication): string | null {
   if (p.file.size > MAX_UPLOAD_BYTES) return 'O arquivo passa do limite de 300 MB.';
   return null;
 }
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

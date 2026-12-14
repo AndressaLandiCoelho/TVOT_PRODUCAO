@@ -1,5 +1,5 @@
-/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */
-/* 𓆟 Define os estilos SCSS de program-workspace, organizando a apresentação visual dessa parte da interface. 𓆟 */
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Define os estilos SCSS de program-workspace, organizando a apresentação visual dessa parte da interface.
 .main > app-programs { display: block; width: 100%; max-width: 1440px; min-width: 0; }
 .program-workspace {
   display: grid;
@@ -87,7 +87,7 @@
   scrollbar-gutter: stable;
 }
 .program-sequence-list app-publication-list-card:not(:last-child) .day-post-card { border-bottom: 1px solid var(--border-subtle); }
-.program-sequence-item { display: grid; min-width: 0; grid-template-columns: 38px 46px minmax(0, 1fr) 64px 64px 32px; align-items: center; gap: 10px; min-height: 60px; border-bottom: 1px solid var(--border-subtle); }
+.program-sequence-item { display: grid; min-width: 0; grid-template-columns: 38px 46px minmax(0, 1fr) 64px 56px 64px 32px; align-items: center; gap: 10px; min-height: 60px; border-bottom: 1px solid var(--border-subtle); }
 .program-sequence-position { color: #2347a5; font-size: 12px; font-variant-numeric: tabular-nums; }
 .program-sequence-thumb { width: 46px; height: 34px; }
 .program-sequence-copy { display: flex; min-width: 0; flex-direction: column; gap: 4px; }
@@ -96,6 +96,9 @@
 .program-sequence-copy small { overflow: hidden; color: #8993a4; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
 .program-sequence-type { justify-self: start; padding: 3px 6px; border-radius: 4px; background: #f0f3ff; color: #3453a2; font-size: 10px; }
 .program-sequence-preview { display: flex; align-items: center; justify-content: center; }
+.program-sequence-reorder { display: flex; align-items: center; justify-content: center; gap: 2px; }
+.program-sequence-reorder .icon-btn { width: 26px; height: 26px; }
+.program-sequence-reorder .icon-btn:disabled { opacity: .35; cursor: default; }
 .program-sequence-item .icon-btn { width: 30px; height: 30px; }
 .program-sequence-item .program-sequence-view { width: 26px; height: 26px; flex: none; }
 .program-sequence-empty { display: flex; align-items: center; gap: 12px; padding: 18px 0; color: #697386; }
@@ -115,6 +118,12 @@
   .program-inspector-head { flex-direction: column; }
   .program-inspector-actions { justify-content: flex-start; }
   .program-connection-panel { grid-column: 2; }
+}
+@media (max-width: 600px) {
+  .program-sequence-item { grid-template-columns: 24px 36px minmax(0, 1fr) 52px 26px 26px; gap: 4px; }
+  .program-sequence-type { display: none; }
+  .program-sequence-reorder .icon-btn { width: 24px; height: 24px; }
+  .program-sequence-item .icon-btn { width: 26px; height: 26px; }
 }
 
 @media (max-width: 760px) {
@@ -175,4 +184,4 @@
   .main app-programs .program-inspector { min-height: 0; overflow: hidden; }
 }
 
-/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

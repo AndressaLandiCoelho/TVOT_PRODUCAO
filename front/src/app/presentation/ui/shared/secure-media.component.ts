@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Implementa o componente secure-media, incluindo o estado e as interações de sua interface. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Implementa o componente secure-media, incluindo o estado e as interações de sua interface.
 import { AfterViewInit, Component, ElementRef, OnDestroy, effect, inject, input, output, signal } from '@angular/core';
 import { MediaRepository } from '@domain/media/media.repository';
 import { PublicationType } from '@domain/publication/publication.entity';
@@ -141,4 +141,4 @@ export class SecureMediaComponent implements AfterViewInit, OnDestroy {
     this.objectUrl = null;
   }
 }
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

@@ -5,6 +5,8 @@ import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import * as fs from 'fs/promises';
 import * as path from 'path';
+import { createReadStream } from 'fs';
+import { Readable } from 'node:stream';
 import { PrismaService } from '../../../shared/infrastructure/prisma.service';
 import { MediaMeta, MediaStorage } from '../domain/media-storage';
 import { MediaFile } from '../domain/media-file.entity';
@@ -20,7 +22,12 @@ export class PrismaMediaStorage extends MediaStorage {
   }
 
   // Persiste save no armazenamento apropriado.
-  async save(input: { data: Buffer; mimeType: string; originalName: string }): Promise<number> {
+  async save(input: {
+    data: Buffer;
+    mimeType: string;
+    originalName: string;
+    tvRendition?: Buffer;
+  }): Promise<number> {
     await fs.mkdir(this.root, { recursive: true });
     const row = await this.prisma.mediaFile.create({
       data: {
@@ -34,8 +41,13 @@ export class PrismaMediaStorage extends MediaStorage {
 
     try {
       await fs.writeFile(this.filePath(row.id), input.data, { flag: 'wx' });
+      if (input.tvRendition) {
+        await fs.writeFile(this.tvRenditionPath(row.id), input.tvRendition, { flag: 'wx' });
+      }
       return row.id;
     } catch (error) {
+      await this.unlinkIfExists(this.filePath(row.id));
+      await this.unlinkIfExists(this.tvRenditionPath(row.id));
       await this.prisma.mediaFile.deleteMany({ where: { id: row.id } });
       throw error;
     }
@@ -79,6 +91,41 @@ export class PrismaMediaStorage extends MediaStorage {
     }
   }
 
+  async openRange(id: number, start: number, endInclusive: number): Promise<Readable> {
+    if (!Number.isInteger(start) || !Number.isInteger(endInclusive) || start < 0 || endInclusive < start) {
+      throw new Error('Intervalo de bytes inválido.');
+    }
+    return createReadStream(this.filePath(id), { start, end: endInclusive });
+  }
+
+  async readTvRendition(id: number): Promise<Buffer | null> {
+    try {
+      return await fs.readFile(this.tvRenditionPath(id));
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null;
+      throw error;
+    }
+  }
+
+  async openTvRendition(id: number): Promise<{ data: Readable; sizeBytes: number } | null> {
+    try {
+      const filePath = this.tvRenditionPath(id);
+      const stat = await fs.stat(filePath);
+      return { data: createReadStream(filePath), sizeBytes: stat.size };
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null;
+      throw error;
+    }
+  }
+
+  async storeTvRendition(id: number, data: Buffer, _mimeType: string): Promise<void> {
+    try {
+      await fs.writeFile(this.tvRenditionPath(id), data, { flag: 'wx' });
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error;
+    }
+  }
+
   // Implementa a operacao request Deletion da classe PrismaMediaStorage.
   async requestDeletion(id: number): Promise<void> {
     const row = await this.prisma.mediaFile.findUnique({
@@ -112,9 +159,8 @@ export class PrismaMediaStorage extends MediaStorage {
     });
 
     try {
-      await fs.unlink(this.filePath(id)).catch(error => {
-        if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
-      });
+      await this.unlinkIfExists(this.filePath(id));
+      await this.unlinkIfExists(this.tvRenditionPath(id));
       media.markDeleted();
       await this.prisma.mediaFile.deleteMany({ where: { id, status: 'DELETING' } });
     } catch (error) {
@@ -131,9 +177,10 @@ export class PrismaMediaStorage extends MediaStorage {
     });
     if (rows.length === 0) return 0;
 
-    await Promise.all(rows.map(row => fs.unlink(this.filePath(row.id)).catch(error => {
-      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
-    })));
+    await Promise.all(rows.map(async row => {
+      await this.unlinkIfExists(this.filePath(row.id));
+      await this.unlinkIfExists(this.tvRenditionPath(row.id));
+    }));
     await this.prisma.mediaFile.deleteMany({ where: { id: { in: rows.map(row => row.id) } } });
     return rows.length;
   }
@@ -170,9 +217,10 @@ export class PrismaMediaStorage extends MediaStorage {
     });
     if (rows.length === 0) return 0;
 
-    await Promise.all(rows.map(row => fs.unlink(this.filePath(row.id)).catch(error => {
-      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
-    })));
+    await Promise.all(rows.map(async row => {
+      await this.unlinkIfExists(this.filePath(row.id));
+      await this.unlinkIfExists(this.tvRenditionPath(row.id));
+    }));
     await this.prisma.mediaFile.deleteMany({ where: { id: { in: rows.map(row => row.id) } } });
     return rows.length;
   }
@@ -181,6 +229,19 @@ export class PrismaMediaStorage extends MediaStorage {
   private filePath(id: number): string {
     if (!Number.isInteger(id) || id < 1) throw new Error('ID de mídia inválido.');
     return path.join(this.root, String(id));
+  }
+
+  private tvRenditionPath(id: number): string {
+    if (!Number.isInteger(id) || id < 1) throw new Error('ID de mídia inválido.');
+    return path.join(this.root, `${id}.tv4k`);
+  }
+
+  private async unlinkIfExists(filePath: string): Promise<void> {
+    try {
+      await fs.unlink(filePath);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+    }
   }
 }
 // ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

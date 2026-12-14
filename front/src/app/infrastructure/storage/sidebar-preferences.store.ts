@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Implementa a integração de sidebar-preferences com os serviços externos e a infraestrutura do frontend. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Implementa a integração de sidebar-preferences com os serviços externos e a infraestrutura do frontend.
 import { Injectable } from '@angular/core';
 import { SidebarPreferencesStore } from '@domain/preferences/sidebar-preferences.store';
 
@@ -30,4 +30,4 @@ export class LocalSidebarPreferencesStore extends SidebarPreferencesStore {
     localStorage.setItem(COLLAPSED_KEY, String(collapsed));
   }
 }
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

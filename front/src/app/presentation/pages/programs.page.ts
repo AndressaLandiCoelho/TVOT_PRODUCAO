@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Implementa a lógica da página programas, coordenando os dados e as ações da interface. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Implementa a lógica da página programas, coordenando os dados e as ações da interface.
 import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
@@ -112,8 +112,10 @@ export class ProgramsPage implements OnInit, OnDestroy {
     this.nextScheduleByPublicationId().get(publicationId);
   scheduleLabelFor = (schedule: ScheduleEntry | undefined): string =>
     nextProgramScheduleLabel(schedule, this.formatDate);
-  previewItems = computed<ProgramPreviewItem[]>(() => (this.selected()?.entries ?? []).map(entry =>
-    programPreviewItem(entry, this.nextScheduleFor(entry.publicationId), this.formatDate)));
+  previewItems = computed<ProgramPreviewItem[]>(() => (this.selected()?.entries ?? []).flatMap(entry => {
+    const schedule = this.nextScheduleFor(entry.publicationId);
+    return schedule ? [programPreviewItem(entry, schedule, this.formatDate)] : [];
+  }));
   readonly scheduleEditPrograms = computed(() => {
     const programId = this.editingSchedule()?.programId;
     const program = this.programs().find(item => item.id === programId);
@@ -397,4 +399,4 @@ export class ProgramsPage implements OnInit, OnDestroy {
       message => this.toastService.show(message), message => this.error.set(message));
   }
 }
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

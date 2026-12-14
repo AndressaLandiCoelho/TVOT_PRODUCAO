@@ -1,5 +1,5 @@
-/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */
-/* 𓆟 Define os estilos SCSS de responsive-overrides, organizando a apresentação visual dessa parte da interface. 𓆟 */
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Define os estilos SCSS de responsive-overrides, organizando a apresentação visual dessa parte da interface.
 @media (max-width: 650px) {
   .modal:has(.day-posts-dialog) { width: min(100%, 680px); max-height: calc(100dvh - 28px); }
   .backdrop:has(.day-posts-dialog) { padding: 14px; }
@@ -30,4 +30,4 @@
   .day-posts-footer-meta { gap: 5px; font-size: 8px; }
 }
 
-/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

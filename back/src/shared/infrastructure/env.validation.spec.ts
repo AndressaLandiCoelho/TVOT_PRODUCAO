@@ -1,3 +1,6 @@
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Testa a validacao das variaveis de ambiente da aplicacao.
+
 import { validateEnv } from './env.validation';
 
 const requiredConfig = {
@@ -58,3 +61,5 @@ describe('validateEnv media storage settings', () => {
     })).toThrow('OTHUB_API_URL e OTHUB_APPLICATION_NAME são obrigatórias em produção.');
   });
 });
+
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

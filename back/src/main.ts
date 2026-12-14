@@ -25,7 +25,10 @@ async function bootstrap() {
   const config = app.get(ConfigService);
   const defaultOrigins = config.get<string>('NODE_ENV') === 'production' ? '' : 'http://localhost:4010';
   const origins = config.get<string>('CORS_ORIGIN', defaultOrigins).split(',').map((origin) => origin.trim()).filter(Boolean);
-  app.enableCors({ origin: origins.length > 0 ? origins : false, exposedHeaders: ['ETag', 'Content-Range', 'x-request-id'] });
+  app.enableCors({
+    origin: origins.length > 0 ? origins : false,
+    exposedHeaders: ['ETag', 'Content-Range', 'x-request-id', 'X-Player-Poll-Seconds'],
+  });
 
   const swaggerConfig = new DocumentBuilder()
     .setTitle('TVOT API')

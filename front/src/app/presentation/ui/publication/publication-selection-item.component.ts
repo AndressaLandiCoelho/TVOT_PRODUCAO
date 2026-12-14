@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Implementa o componente publication-selection-item, incluindo o estado e as interações de sua interface. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Implementa o componente publication-selection-item, incluindo o estado e as interações de sua interface.
 import { Component, input, output } from '@angular/core';
 import { Publication } from '@domain/publication/publication.entity';
 import { SecureMediaComponent } from '../shared/secure-media.component';
@@ -35,4 +35,4 @@ export class PublicationSelectionItemComponent {
     this.selectionChanged.emit((event.target as HTMLInputElement).checked);
   }
 }
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

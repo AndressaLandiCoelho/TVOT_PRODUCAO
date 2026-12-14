@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Implementa o componente video-thumbnail, incluindo o estado e as interações de sua interface. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Implementa o componente video-thumbnail, incluindo o estado e as interações de sua interface.
 export interface VideoPreview {
   thumbnailUrl: string;
   durationSeconds: number;
@@ -69,4 +69,4 @@ export function generateVideoPreview(blob: Blob): Promise<VideoPreview> {
 export function generateVideoThumbnail(blob: Blob): Promise<string> {
   return generateVideoPreview(blob).then(preview => preview.thumbnailUrl);
 }
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

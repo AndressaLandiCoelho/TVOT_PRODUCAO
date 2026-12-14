@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Define regras e operações de usuário da camada de domínio do frontend. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Define regras e operações de usuário da camada de domínio do frontend.
 export type Role = 'ADMIN' | 'EDITOR';
 
 export interface User {
@@ -12,4 +12,4 @@ export interface User {
 
 export const hasRole = (user: User | null, role: Role): boolean => !!user?.roles?.includes(role);
 export const isAdmin = (user: User | null): boolean => hasRole(user, 'ADMIN');
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

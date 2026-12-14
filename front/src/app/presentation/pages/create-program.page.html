@@ -1,5 +1,5 @@
-<!-- 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 -->
-<!-- 𓆟 Define a estrutura e os bindings do template create-program, usado pela interface do frontend. 𓆟 -->
+<!-- ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆ -->
+<!-- Define a estrutura e os bindings do template create-program, usado pela interface do frontend. -->
     @if (error()) { <div class="notice error-notice" role="alert">{{ error() }}</div> }
     @if (createdProgram(); as created) {
       <div class="notice program-created-notice" role="status">
@@ -24,7 +24,8 @@
         (addRequested)="openPublicationPicker()"
         (previewProgramRequested)="previewOpen.set(true)"
         (previewRequested)="previewPublication.set($event)"
-        (removeRequested)="togglePublication($event.id)"/>
+        (removeRequested)="togglePublication($event.id)"
+        (moveRequested)="movePublication($event.publicationId, $event.direction)"/>
 
       <app-program-create-dialogs
         [libraryOpen]="libraryOpen()"
@@ -73,4 +74,4 @@
         </div>
       </footer>
     </form>
-<!-- 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 -->
+<!-- ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆ -->

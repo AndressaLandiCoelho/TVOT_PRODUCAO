@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Implementa o componente publication-schedule-fields, incluindo o estado e as interações de sua interface. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Implementa o componente publication-schedule-fields, incluindo o estado e as interações de sua interface.
 import { Component, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { PublicationScheduleForm } from '@presentation/models/publication-schedule-form';
@@ -41,4 +41,4 @@ export class PublicationScheduleFieldsComponent {
   namePrefix = input('publicationSchedule');
   scheduleChanged = output<{ field: keyof PublicationScheduleForm; value: string }>();
 }
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

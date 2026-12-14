@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Define regras e operações de player da camada de domínio do frontend. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Define regras e operações de player da camada de domínio do frontend.
 import { PublicationType } from '../publication/publication.entity';
 
 export interface PlayerItem {
@@ -10,6 +10,7 @@ export interface PlayerItem {
   mediaUrl: string | null;
   linkUrl: string | null;
   seconds: number;
+  naturalSeconds: number | null;
 }
 
 export interface PlayerPlaylist {
@@ -18,4 +19,4 @@ export interface PlayerPlaylist {
   pollSeconds: number;
   items: PlayerItem[];
 }
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

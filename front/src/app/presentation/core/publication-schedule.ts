@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Reúne operações de apresentação de publication-schedule usadas pelas páginas e componentes do frontend. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Reúne operações de apresentação de publication-schedule usadas pelas páginas e componentes do frontend.
 import { currentBusinessDate, currentBusinessTime, datesBetweenInclusive, toMinutes } from '@domain/schedule/schedule.rules';
 import { PublicationScheduleForm } from '@presentation/models/publication-schedule-form';
 
@@ -42,4 +42,4 @@ export function isPublicationScheduleValid(schedule: PublicationScheduleForm, to
     schedule.date >= today && !!schedule.startTime && !!schedule.endTime &&
     toMinutes(schedule.endTime) > toMinutes(schedule.startTime);
 }
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

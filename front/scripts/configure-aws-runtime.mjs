@@ -1,3 +1,6 @@
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Configura a URL da API usada pelo frontend em tempo de execucao.
+
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,3 +23,5 @@ const runtimeConfig = `window.__TVOT_CONFIG__ = ${JSON.stringify({ apiUrl: apiUr
 
 await mkdir(dirname(outputPath), { recursive: true });
 await writeFile(outputPath, runtimeConfig, 'utf8');
+
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

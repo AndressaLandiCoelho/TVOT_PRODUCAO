@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Implementa os casos de uso de autenticação, coordenando as operações da aplicação a partir dos contratos de domínio. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Implementa os casos de uso de autenticação, coordenando as operações da aplicação a partir dos contratos de domínio.
 import { Injectable, inject } from '@angular/core';
 import { Observable, switchMap, tap } from 'rxjs';
 import { AuthRepository, SessionStore } from '@domain/auth/auth.repository';
@@ -34,4 +34,4 @@ export class GetCurrentUserUseCase {
   execute(): Observable<User> { return this.users.me(); }
 }
 
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

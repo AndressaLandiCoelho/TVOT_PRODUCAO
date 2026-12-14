@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Implementa a lógica da página calendar.page, coordenando os dados e as ações da interface. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Implementa a lógica da página calendar.page, coordenando os dados e as ações da interface.
 import { ScheduleEntry } from '@domain/schedule/schedule.entity';
 import { currentBusinessDate, toMinutes } from '@domain/schedule/schedule.rules';
 import { CalendarEntryForm } from '@presentation/ui/calendar/calendar-entry-dialog.component';
@@ -36,4 +36,4 @@ export function calendarEntryValidationError(date: string, form: CalendarEntryFo
   }
   return null;
 }
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

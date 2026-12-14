@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Implementa a integração de infrastructure.providers com os serviços externos e a infraestrutura do frontend. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Implementa a integração de infrastructure.providers com os serviços externos e a infraestrutura do frontend.
 import { Provider } from '@angular/core';
 import { AuthRepository, ProgramPlayerTokenStore, SessionStore } from '@domain/auth/auth.repository';
 import { MediaRepository } from '@domain/media/media.repository';
@@ -36,4 +36,4 @@ export const infrastructureProviders: Provider[] = [
   { provide: ProgramRepository, useClass: HttpProgramRepository },
   { provide: ReportRepository, useClass: HttpReportRepository },
 ];
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

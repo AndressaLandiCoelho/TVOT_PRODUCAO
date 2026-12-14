@@ -1,5 +1,5 @@
-/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */
-/* 𓆟 Define os estilos SCSS de publication-grid, organizando a apresentação visual dessa parte da interface. 𓆟 */
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Define os estilos SCSS de publication-grid, organizando a apresentação visual dessa parte da interface.
 /* ---------- grade de publicações ---------- */
 .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
 .main > .photo-grid { max-width: 935px; }
@@ -18,4 +18,4 @@
 .tile-info { display: flex; gap: 8px; align-items: center; padding: 10px 12px; }
 .tile .btn { margin: 0 12px 12px; width: calc(100% - 24px); }
 
-/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

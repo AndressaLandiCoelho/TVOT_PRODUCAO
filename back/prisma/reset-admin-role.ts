@@ -1,3 +1,6 @@
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Atualiza as permissoes da conta administradora no banco local.
+
 import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
@@ -29,3 +32,5 @@ main()
     process.exit(1);
   })
   .finally(() => prisma.$disconnect());
+
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

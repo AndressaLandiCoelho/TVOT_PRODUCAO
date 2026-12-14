@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Reúne operações de apresentação de error-message usadas pelas páginas e componentes do frontend. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Reúne operações de apresentação de error-message usadas pelas páginas e componentes do frontend.
 import { HttpErrorResponse } from '@angular/common/http';
 
 // 𓆟 Converte um erro recebido em uma mensagem apropriada para a interface. 𓆟
@@ -16,4 +16,4 @@ export function errorMessage(error: unknown): string {
   if (error instanceof Error) return error.message;
   return 'Algo deu errado. Tente de novo.';
 }
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

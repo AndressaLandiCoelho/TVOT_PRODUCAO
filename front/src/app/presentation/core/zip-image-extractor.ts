@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Reúne operações de apresentação de zip-image-extractor usadas pelas páginas e componentes do frontend. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Reúne operações de apresentação de zip-image-extractor usadas pelas páginas e componentes do frontend.
 import { MAX_UPLOAD_BYTES } from '@domain/publication/publication.entity';
 
 // 𓆟 Lê um arquivo ZIP e retorna os arquivos de imagem aceitos. 𓆟
@@ -35,4 +35,4 @@ export async function extractZipImageFiles(file: File): Promise<File[]> {
   }
   return imageFiles;
 }
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

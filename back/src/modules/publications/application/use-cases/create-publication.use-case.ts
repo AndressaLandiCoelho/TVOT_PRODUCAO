@@ -2,6 +2,10 @@
 // Implementa o caso de uso create publication use case da aplicacao.
 import { Injectable } from '@nestjs/common';
 import { ValidationError } from '../../../../shared/domain/errors';
+import {
+  ImageRenditionGenerator,
+  ImageRenditionProcessingError,
+} from '../../../media/domain/image-rendition-generator';
 import { MediaStorage } from '../../../media/domain/media-storage';
 import { DisplayDuration } from '../../domain/display-duration.vo';
 import { detectMedia, MAX_MEDIA_BYTES } from '../../domain/media-rules';
@@ -27,6 +31,7 @@ export class CreatePublicationUseCase {
   constructor(
     private readonly publications: PublicationRepository,
     private readonly storage: MediaStorage,
+    private readonly imageRenditionGenerator: ImageRenditionGenerator,
   ) {}
 
   // Executa o caso de uso e retorna o resultado da operacao.
@@ -55,10 +60,23 @@ export class CreatePublicationUseCase {
       Publication.assertVideoDuration(input.originalDurationSeconds);
     }
 
+    let tvRendition: Buffer | undefined;
+    if (input.type === PublicationType.IMAGE) {
+      try {
+        tvRendition = await this.imageRenditionGenerator.generateTv4k(file.buffer, detected.mimeType) ?? undefined;
+      } catch (error) {
+        if (error instanceof ImageRenditionProcessingError) {
+          throw new ValidationError('A imagem não pôde ser preparada para a TV. Redimensione-a ou envie uma imagem válida.');
+        }
+        throw error;
+      }
+    }
+
     const mediaFileId = await this.storage.save({
       data: file.buffer,
       mimeType: detected.mimeType,
       originalName: file.originalName.replace(/[\\/]/g, '_').slice(0, 255) || 'arquivo',
+      tvRendition,
     });
 
     let saved: Awaited<ReturnType<typeof this.publications.save>> | null = null;

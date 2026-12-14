@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Implementa o componente program-publication-row, incluindo o estado e as interações de sua interface. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Implementa o componente program-publication-row, incluindo o estado e as interações de sua interface.
 import { Component, input, output } from '@angular/core';
 import { PublicationType } from '@domain/publication/publication.entity';
 import { publicationTypeName } from '@presentation/formatters/publication-type-name';
@@ -27,6 +27,18 @@ import { SecureMediaComponent } from '../shared/secure-media.component';
         }
       </span>
       <span class="program-sequence-type">{{ typeName(type()) }}</span>
+      <span class="program-sequence-reorder">
+        <button type="button" class="icon-btn"
+          [attr.aria-label]="'Mover ' + title() + ' para cima'" title="Mover para cima"
+          [disabled]="moveUpDisabled()" (click)="moveUpRequested.emit()">
+          <app-icon name="up" [size]="15"/>
+        </button>
+        <button type="button" class="icon-btn"
+          [attr.aria-label]="'Mover ' + title() + ' para baixo'" title="Mover para baixo"
+          [disabled]="moveDownDisabled()" (click)="moveDownRequested.emit()">
+          <app-icon name="down" [size]="15"/>
+        </button>
+      </span>
       <span class="program-sequence-preview">
         <button type="button" class="icon-btn program-sequence-view"
           [attr.aria-label]="'Visualizar ' + title()" title="Visualizar"
@@ -51,11 +63,15 @@ export class ProgramPublicationRowComponent {
   type = input.required<PublicationType>();
   mediaId = input<number | null>(null);
   detailLabel = input('');
+  moveUpDisabled = input(false);
+  moveDownDisabled = input(false);
   removeDisabled = input(false);
 
+  moveUpRequested = output<void>();
+  moveDownRequested = output<void>();
   previewRequested = output<void>();
   removeRequested = output<void>();
 
   readonly typeName = publicationTypeName;
 }
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

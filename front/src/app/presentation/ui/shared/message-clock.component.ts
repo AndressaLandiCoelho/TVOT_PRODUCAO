@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Implementa o componente message-clock, incluindo o estado e as interações de sua interface. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Implementa o componente message-clock, incluindo o estado e as interações de sua interface.
 import { Component, OnDestroy, OnInit, input, signal } from '@angular/core';
 
 const CLOCK_FORMAT = new Intl.DateTimeFormat('pt-BR', {
@@ -66,4 +66,4 @@ export class MessageClockComponent implements OnInit, OnDestroy {
     this.fullDateLabel.set(date.charAt(0).toLocaleUpperCase('pt-BR') + date.slice(1));
   }
 }
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

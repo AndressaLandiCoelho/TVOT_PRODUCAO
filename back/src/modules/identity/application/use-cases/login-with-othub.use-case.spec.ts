@@ -1,3 +1,6 @@
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Testa o login por OTHub e o tratamento dos resultados de autenticacao.
+
 import { UnauthorizedError } from '../../../../shared/domain/errors';
 import { Role } from '../../../../shared/domain/role';
 import { AccessTokenIssuer } from '../../domain/access-token-issuer';
@@ -118,3 +121,5 @@ describe('LoginWithOthubUseCase', () => {
     expect(tokens.issuedPayload).toBeNull();
   });
 });
+
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

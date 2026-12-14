@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Implementa o componente publication-editor, incluindo o estado e as interações de sua interface. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Implementa o componente publication-editor, incluindo o estado e as interações de sua interface.
 import { Component, OnDestroy, inject, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CreatePublicationUseCase, UpdatePublicationUseCase } from '@application/publication/publication.usecases';
@@ -290,4 +290,4 @@ export class PublicationEditorComponent implements OnDestroy {
     return document.querySelector('iframe')?.getAttribute('src')?.trim() ?? input;
   }
 }
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

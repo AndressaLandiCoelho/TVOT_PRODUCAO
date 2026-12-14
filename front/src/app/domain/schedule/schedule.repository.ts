@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Define o contrato ou modelo ScheduleRepository da camada de domínio do frontend. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Define o contrato ou modelo ScheduleRepository da camada de domínio do frontend.
 import { Observable } from 'rxjs';
 import { NewScheduleEntry, ScheduleChanges, ScheduleEntry, ScheduleFilter } from './schedule.entity';
 
@@ -15,4 +15,4 @@ export abstract class ScheduleRepository {
   // 𓆟 Exclui valor correspondente. 𓆟
   abstract delete(id: number): Observable<void>;
 }
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

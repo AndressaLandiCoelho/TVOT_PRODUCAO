@@ -1,3 +1,6 @@
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Define as regras para identificar e criar o administrador inicial.
+
 import { User } from '../domain/user.entity';
 
 export class InitialAdminPolicy {
@@ -11,3 +14,5 @@ export class InitialAdminPolicy {
     return user.email.value === this.email;
   }
 }
+
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

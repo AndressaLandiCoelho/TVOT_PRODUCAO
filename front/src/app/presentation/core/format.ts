@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Reúne formatadores de datas, durações e saudações usados na interface. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Reúne formatadores de datas, durações e saudações usados na interface.
 /** AAAA-MM-DD → "terça-feira, 27 de outubro" */
 // 𓆟 Formata uma data ISO com o dia da semana e o mês por extenso. 𓆟
 export function longDate(iso: string): string {
@@ -50,4 +50,4 @@ export function greeting(): string {
   if (h < 18) return 'Boa tarde';
   return 'Boa noite';
 }
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

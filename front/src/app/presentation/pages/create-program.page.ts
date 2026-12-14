@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Implementa a lógica da página create-program, coordenando os dados e as ações da interface. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Implementa a lógica da página create-program, coordenando os dados e as ações da interface.
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -155,6 +155,18 @@ export class CreateProgramPage implements OnInit {
     if (wasSelected) this.schedules.update(schedules => removePublicationSchedule(schedules, publicationId));
   }
 
+  movePublication(publicationId: number, direction: -1 | 1): void {
+    if (this.createdProgram()) return;
+    this.selectedPublicationIds.update(ids => {
+      const index = ids.indexOf(publicationId);
+      const target = index + direction;
+      if (index < 0 || target < 0 || target >= ids.length) return ids;
+      const reordered = [...ids];
+      [reordered[index], reordered[target]] = [reordered[target], reordered[index]];
+      return reordered;
+    });
+  }
+
   // 𓆟 Salva valor correspondente. 𓆟
   save(): void {
     this.error.set('');
@@ -272,4 +284,4 @@ export class CreateProgramPage implements OnInit {
   }
 
 }
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

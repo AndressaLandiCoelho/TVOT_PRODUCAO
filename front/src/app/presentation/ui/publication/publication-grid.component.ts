@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Implementa o componente publication-grid, incluindo o estado e as interações de sua interface. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Implementa o componente publication-grid, incluindo o estado e as interações de sua interface.
 import { Component, HostListener, input, output, signal } from '@angular/core';
 import { isPublicationPublished, Publication, PublicationContentStatus, publicationContentStatus } from '@domain/publication/publication.entity';
 import { typeLabel } from '@presentation/core/format';
@@ -143,4 +143,4 @@ export class PublicationGridComponent {
     return (publication.programNames ?? []).join(', ') || 'Ainda não usado em programações';
   }
 }
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

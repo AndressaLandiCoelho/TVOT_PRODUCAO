@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Reúne operações de apresentação de calendar-view usadas pelas páginas e componentes do frontend. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Reúne operações de apresentação de calendar-view usadas pelas páginas e componentes do frontend.
 import { ScheduleEntry } from '@domain/schedule/schedule.entity';
 import { toMinutes } from '@domain/schedule/schedule.rules';
 
@@ -28,4 +28,4 @@ export function timelineWidth(entry: ScheduleEntry): number {
   return Math.max(0, Math.min(100 - left, (toMinutes(entry.endTime) - toMinutes(entry.startTime)) / 1440 * 100));
 }
 
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

@@ -24,7 +24,7 @@ function resolveMediaUrl(path: string): string {
 }
 
 // Cria ou converte to Player Playlist Item View para o formato esperado.
-export function toPlayerPlaylistItemView(item: ProgramPlaylistItem, token: string, signedMediaUrl?: string): PlayerPlaylistItemView {
+export function toPlayerPlaylistItemView(item: ProgramPlaylistItem, token: string): PlayerPlaylistItemView {
   const base = {
     id: item.publicationId,
     title: item.title,
@@ -35,7 +35,7 @@ export function toPlayerPlaylistItemView(item: ProgramPlaylistItem, token: strin
   };
   const mediaUrl = item.mediaFileId === null
     ? null
-    : signedMediaUrl ?? resolveMediaUrl(`/player/${token}/media/${item.mediaFileId}`);
+    : resolveMediaUrl(`/player/${token}/media/${item.mediaFileId}${item.type === 'IMAGE' ? '?variant=tv4k' : ''}`);
 
   switch (item.type) {
     case 'IMAGE':

@@ -1,3 +1,6 @@
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Implementa o caso de uso de login por OTHub.
+
 import { randomBytes } from 'node:crypto';
 import { Injectable } from '@nestjs/common';
 import { ConflictError, UnauthorizedError } from '../../../../shared/domain/errors';
@@ -45,3 +48,5 @@ export class LoginWithOthubUseCase {
     return { accessToken };
   }
 }
+
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

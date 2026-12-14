@@ -1,5 +1,5 @@
-/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */
-/* 𓆟 Define os estilos SCSS de program-scheduling, organizando a apresentação visual dessa parte da interface. 𓆟 */
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Define os estilos SCSS de program-scheduling, organizando a apresentação visual dessa parte da interface.
 .program-progress { display: flex; flex-direction: column; gap: 7px; padding: 10px 12px; border-radius: var(--radius); color: var(--blue); background: #edf2ff; font-size: 12px; }
 .program-progress-track { display: block; height: 5px; overflow: hidden; border-radius: 99px; background: #d7dff5; }
 .program-progress-track i { display: block; height: 100%; border-radius: inherit; background: var(--blue); transition: width .2s ease; }
@@ -78,4 +78,4 @@
 .program-tv-link > div:first-child small { max-width: 700px; line-height: 1.5; }
 .program-tv-link .btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
-/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

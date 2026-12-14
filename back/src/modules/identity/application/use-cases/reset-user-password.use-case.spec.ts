@@ -1,3 +1,6 @@
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Testa o caso de uso de redefinicao da senha de usuario.
+
 import { ConflictError, NotFoundError } from '../../../../shared/domain/errors';
 import { Email } from '../../domain/email.vo';
 import { PasswordHasher } from '../../domain/password-hasher';
@@ -77,3 +80,5 @@ describe('ResetUserPasswordUseCase', () => {
     expect(users.passwordHash).toBe('old-hash');
   });
 });
+
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

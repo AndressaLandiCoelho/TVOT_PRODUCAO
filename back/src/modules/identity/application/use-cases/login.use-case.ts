@@ -1,3 +1,6 @@
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Implementa o caso de uso de login com credenciais locais.
+
 import { Injectable } from '@nestjs/common';
 import { UnauthorizedError } from '../../../../shared/domain/errors';
 import { AccessTokenIssuer } from '../../domain/access-token-issuer';
@@ -23,3 +26,5 @@ export class LoginUseCase {
     return { accessToken };
   }
 }
+
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

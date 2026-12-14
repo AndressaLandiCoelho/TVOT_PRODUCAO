@@ -1,8 +1,7 @@
 // ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
 // Define os endpoints e a interface HTTP de player controller.
-import { Controller, Get, Param, ParseIntPipe, Query, Req, Res } from '@nestjs/common';
-import { JwtService } from '@nestjs/jwt';
-import { ApiHeader, ApiOkResponse, ApiNotFoundResponse, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { BadRequestException, Controller, Get, Param, ParseIntPipe, Query, Req, Res } from '@nestjs/common';
+import { ApiHeader, ApiOkResponse, ApiNotFoundResponse, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { createHash } from 'crypto';
 import { Request, Response } from 'express';
 import { Public } from '../../../shared/presentation/auth/public.decorator';
@@ -20,7 +19,6 @@ export class PlayerController {
     private readonly getPlaylist: GetPlaylistUseCase,
     private readonly mediaAccess: PlayerMediaAccessPolicy,
     private readonly responder: MediaResponder,
-    private readonly jwt: JwtService,
   ) {}
 
   // Implementa a operacao signed Media da classe PlayerController.
@@ -42,17 +40,20 @@ export class PlayerController {
   @Get(':token/media/:mediaId')
   @ApiOkResponse({ description: 'Arquivo completo.' })
   @ApiHeader({ name: 'Range', description: 'Exemplo: bytes=0-8388607', required: false })
+  @ApiQuery({ name: 'variant', enum: ['tv4k'], description: 'Variante otimizada para telas 4K.', required: false })
   @ApiResponse({ status: 206, description: 'Chunk solicitado com Content-Range.' })
   @ApiResponse({ status: 416, description: 'Intervalo de bytes inválido.' })
   @ApiNotFoundResponse({ description: 'Token ou mídia não disponível no agendamento ativo.' })
   async media(
     @Param('token') token: string,
     @Param('mediaId', ParseIntPipe) mediaId: number,
+    @Query('variant') variant: string | undefined,
     @Req() req: Request,
     @Res() res: Response,
   ) {
+    if (variant && variant !== 'tv4k') throw new BadRequestException('Variante de mídia inválida.');
     await this.mediaAccess.authorizeLegacy({ token, mediaId });
-    await this.responder.send(req, res, mediaId);
+    await this.responder.send(req, res, mediaId, variant === 'tv4k');
   }
 
   // Implementa a operacao playlist da classe PlayerController.
@@ -63,26 +64,18 @@ export class PlayerController {
     @Res() res: Response,
   ) {
     const playlist = await this.getPlaylist.execute({ token });
-    const items = await Promise.all(playlist.items.map(async (item) => {
-      let signedMediaUrl: string | undefined;
-      if (item.mediaFileId !== null) {
-        const access = await this.jwt.signAsync(
-          { aud: 'player-media', programId: playlist.program.id, mediaId: item.mediaFileId },
-          { expiresIn: 300 },
-        );
-        const base = process.env.PUBLIC_API_BASE_URL?.replace(/\/$/, '') ?? '';
-        signedMediaUrl = `${base}/player/media/${item.mediaFileId}?access=${encodeURIComponent(access)}`;
-      }
-      return toPlayerPlaylistItemView(item, token, signedMediaUrl);
-    }));
+    const items = playlist.items.map(item => toPlayerPlaylistItemView(item, token));
 
     const version = createHash('sha1').update(JSON.stringify({
       p: playlist.program,
-      pollSeconds: playlist.pollSeconds,
       items,
     })).digest('hex');
     const etag = `"${version}"`;
-    res.set({ ETag: etag, 'Cache-Control': 'no-cache' });
+    res.set({
+      ETag: etag,
+      'Cache-Control': 'no-cache',
+      'X-Player-Poll-Seconds': String(playlist.pollSeconds),
+    });
     if (req.headers['if-none-match'] === etag) {
       res.status(304).end();
       return;

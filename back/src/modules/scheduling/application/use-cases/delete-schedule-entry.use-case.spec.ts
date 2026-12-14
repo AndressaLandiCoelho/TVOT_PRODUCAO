@@ -1,3 +1,6 @@
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Testa a remocao de uma entrada de agendamento.
+
 import { Clock } from '../../../../shared/domain/clock';
 import { ConflictError, NotFoundError } from '../../../../shared/domain/errors';
 import { ScheduleDate } from '../../domain/schedule-date.vo';
@@ -85,3 +88,5 @@ describe('DeleteScheduleEntryUseCase', () => {
     expect(schedule.delete).not.toHaveBeenCalled();
   });
 });
+
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

@@ -1,5 +1,5 @@
-/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */
-/* 𓆟 Define os estilos SCSS de message-band, organizando a apresentação visual dessa parte da interface. 𓆟 */
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Define os estilos SCSS de message-band, organizando a apresentação visual dessa parte da interface.
 app-message-band { display: block; width: 100%; min-height: 0; }
 .message-band { box-sizing: border-box; display: grid; width: 100%; height: 100%; grid-template-columns: minmax(90px, 9%) minmax(0, 1fr); gap: clamp(12px, 1.2vw, 20px); padding: clamp(10px, 1.5vw, 24px) clamp(16px, 2vw, 32px); border: 1px solid rgba(226, 235, 255, .24); border-radius: var(--radius); background: linear-gradient(120deg, rgba(7, 20, 48, .72), rgba(8, 24, 55, .62)); box-shadow: 0 16px 48px rgba(0, 0, 0, .24); backdrop-filter: blur(28px) saturate(145%); font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 .message-band.clock-only { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 8px; }
@@ -56,4 +56,4 @@ app-message-band { display: block; width: 100%; min-height: 0; }
   .message-band-marquee .message-band-marquee-static { position: static; width: auto; height: auto; overflow: visible; clip: auto; clip-path: none; white-space: normal; }
   .message-band-measure { display: none; }
 }
-/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

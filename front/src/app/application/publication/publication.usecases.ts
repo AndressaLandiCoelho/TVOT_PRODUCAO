@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Implementa os casos de uso de publicação, coordenando as operações da aplicação a partir dos contratos de domínio. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Implementa os casos de uso de publicação, coordenando as operações da aplicação a partir dos contratos de domínio.
 import { Injectable, inject } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import {
@@ -52,4 +52,4 @@ export class DeletePublicationUseCase {
   // 𓆟 Executa o caso de uso que exclui uma publicação. 𓆟
   execute(id: number) { return this.repo.delete(id); }
 }
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

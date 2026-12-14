@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Implementa os casos de uso de schedule-entries, coordenando as operações da aplicação a partir dos contratos de domínio. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Implementa os casos de uso de schedule-entries, coordenando as operações da aplicação a partir dos contratos de domínio.
 import { Injectable, inject } from '@angular/core';
 import { CreateScheduleEntryUseCase } from '@application/schedule/schedule.usecases';
 import { NewScheduleEntry, ScheduleEntry } from '@domain/schedule/schedule.entity';
@@ -44,4 +44,4 @@ export class ScheduleEntriesUseCase {
     );
   }
 }
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

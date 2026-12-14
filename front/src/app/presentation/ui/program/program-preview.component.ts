@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Implementa o componente program-preview, incluindo o estado e as interações de sua interface. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Implementa o componente program-preview, incluindo o estado e as interações de sua interface.
 import { Component, computed, effect, inject, input, output, signal } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ProgramPreviewItem } from '@presentation/models/program-preview-item';
@@ -22,7 +22,11 @@ export type { ProgramPreviewItem } from '@presentation/models/program-preview-it
               @if (current(); as item) {
                 @if (item.type === 'LINK') {
                   @if (safeLinkUrl(); as url) {
-                    <iframe [src]="url" [title]="'Prévia do link: ' + item.title" sandbox="allow-scripts allow-forms allow-presentation"></iframe>
+                    @if (isPowerBiLink()) {
+                      <iframe [src]="url" [title]="'Prévia do link: ' + item.title" sandbox="allow-scripts allow-forms allow-presentation allow-same-origin"></iframe>
+                    } @else {
+                      <iframe [src]="url" [title]="'Prévia do link: ' + item.title" sandbox="allow-scripts allow-forms allow-presentation"></iframe>
+                    }
                   } @else {
                     <div class="program-preview-placeholder">
                       <app-icon name="link" [size]="36"/>
@@ -35,7 +39,7 @@ export type { ProgramPreviewItem } from '@presentation/models/program-preview-it
                 }
                 <span class="program-preview-screen-caption">{{ item.title }}</span>
               } @else {
-                <div class="program-preview-placeholder"><span>Sem conteúdos rotativos neste horário</span></div>
+                <div class="program-preview-placeholder"><span>Não há conteúdos com agendamento vigente ou nos próximos 30 dias</span></div>
               }
             </div>
             @if (messages().length) {
@@ -104,6 +108,16 @@ export class ProgramPreviewComponent {
   messages = computed(() => this.items().filter(item => item.type === 'MESSAGE'));
   current = computed(() => this.rotatingItems()[this.currentIndex()] ?? null);
   private sanitizer = inject(DomSanitizer);
+  isPowerBiLink = computed(() => {
+    const linkUrl = this.current()?.linkUrl;
+    if (!linkUrl) return false;
+    try {
+      const url = new URL(linkUrl);
+      return url.hostname === 'app.powerbi.com';
+    } catch {
+      return false;
+    }
+  });
   safeLinkUrl = computed<SafeResourceUrl | null>(() => {
     const linkUrl = this.current()?.linkUrl;
     if (!linkUrl) return null;
@@ -153,4 +167,4 @@ export class ProgramPreviewComponent {
     return 'IMAGE';
   }
 }
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

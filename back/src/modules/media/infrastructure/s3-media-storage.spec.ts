@@ -1,3 +1,6 @@
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Testa o armazenamento de midia no Amazon S3.
+
 const mockSend = jest.fn();
 const mockDestroy = jest.fn();
 
@@ -79,4 +82,39 @@ describe('S3MediaStorage', () => {
       }),
     }));
   });
+
+  it('stores and reads the 4K image rendition beside the original object', async () => {
+    mediaFile.create.mockResolvedValue({ id: 42 });
+    mockSend.mockResolvedValue({
+      Body: { transformToByteArray: async () => Buffer.from('optimized image') },
+    });
+
+    await storage.save({
+      data: Buffer.from('original image'),
+      mimeType: 'image/jpeg',
+      originalName: 'photo.jpg',
+      tvRendition: Buffer.from('optimized image'),
+    });
+    await expect(storage.readTvRendition(42)).resolves.toEqual(Buffer.from('optimized image'));
+
+    expect(mockSend).toHaveBeenCalledWith(expect.objectContaining({
+      input: expect.objectContaining({
+        Bucket: 'tvot',
+        Key: 'media/42.tv4k',
+        ContentType: 'image/jpeg',
+      }),
+    }));
+  });
+
+  it('opens the 4K rendition as a stream with its stored size', async () => {
+    const body = { pipe: jest.fn() };
+    mockSend.mockResolvedValue({ Body: body, ContentLength: 1024 });
+
+    await expect(storage.openTvRendition(42)).resolves.toEqual({
+      data: body,
+      sizeBytes: 1024,
+    });
+  });
 });
+
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

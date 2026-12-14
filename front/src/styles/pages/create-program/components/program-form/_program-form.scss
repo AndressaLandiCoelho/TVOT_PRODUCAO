@@ -1,5 +1,5 @@
-/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */
-/* 𓆟 Define os estilos SCSS de program-form, organizando a apresentação visual dessa parte da interface. 𓆟 */
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Define os estilos SCSS de program-form, organizando a apresentação visual dessa parte da interface.
 .main > app-create-program { display: block; width: 100%; min-width: 0; max-width: 1500px; }
 .program-create-form { display: grid; width: 100%; min-width: 0; grid-template-columns: minmax(0, 1fr) minmax(200px, 260px); gap: 0 18px; align-items: start; }
 .program-create-main { min-width: 0; }
@@ -61,4 +61,4 @@
   .program-create-aside { position: static; order: -1; }
 }
 
-/* 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟 */
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

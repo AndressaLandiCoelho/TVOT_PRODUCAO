@@ -1,3 +1,6 @@
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Exibe um cartao de publicacao nas listas do frontend.
+
 import { Component, input } from '@angular/core';
 import { PublicationType } from '@domain/publication/publication.entity';
 import { programColor } from '@presentation/formatters/program-color';
@@ -43,3 +46,5 @@ export class PublicationListCardComponent {
 
   readonly programColor = programColor;
 }
+
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

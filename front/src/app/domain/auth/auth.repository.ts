@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Define o contrato ou modelo AuthRepository, SessionStore, ProgramPlayerTokenStore da camada de domínio do frontend. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Define o contrato ou modelo AuthRepository, SessionStore, ProgramPlayerTokenStore da camada de domínio do frontend.
 import { Observable } from 'rxjs';
 
 export abstract class AuthRepository {
@@ -23,4 +23,4 @@ export abstract class ProgramPlayerTokenStore {
   // 𓆟 Define valor correspondente. 𓆟
   abstract set(userId: number, programId: number, token: string): void;
 }
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

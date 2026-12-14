@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Implementa a integração de player.http com os serviços externos e a infraestrutura do frontend. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Implementa a integração de player.http com os serviços externos e a infraestrutura do frontend.
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
@@ -34,32 +34,42 @@ export class HttpPlayerRepository extends PlayerRepository {
 
   // 𓆟 Busca na API a lista pública de reprodução associada ao token do player. 𓆟
   playlist(token: string): Observable<PlayerPlaylist> {
-    return this.http.get<PlayerPlaylistDto>(api(`/player/${token}`)).pipe(
-      map(res => ({
-        program: res.program,
-        timezone: res.timezone,
-        pollSeconds: res.pollSeconds,
-        items: res.items.map(item => {
-          let mediaUrl: string | null = null;
-          if ((item.type === 'IMAGE' || item.type === 'VIDEO') && item.mediaUrl) {
-            mediaUrl = new URL(item.mediaUrl, api('/')).toString();
-          }
+    return this.http.get<PlayerPlaylistDto>(api(`/player/${token}`), { observe: 'response' }).pipe(
+      map(response => {
+        const res = response.body;
+        if (!res) throw new Error('A resposta do player não incluiu a playlist.');
+        const headerPollSeconds = Number(response.headers.get('X-Player-Poll-Seconds'));
+        const pollSeconds = Number.isInteger(headerPollSeconds) && headerPollSeconds > 0
+          ? headerPollSeconds
+          : res.pollSeconds;
 
-          let linkUrl: string | null = null;
-          if (item.type === 'LINK') linkUrl = item.linkUrl;
+        return {
+          program: res.program,
+          timezone: res.timezone,
+          pollSeconds,
+          items: res.items.map(item => {
+            let mediaUrl: string | null = null;
+            if ((item.type === 'IMAGE' || item.type === 'VIDEO') && item.mediaUrl) {
+              mediaUrl = new URL(item.mediaUrl, api('/')).toString();
+            }
 
-          return {
-            key: String(item.id),
-            title: item.title,
-            content: item.content ?? null,
-            type: item.type,
-            mediaUrl,
-            linkUrl,
-            seconds: item.display.seconds,
-          };
-        }),
-      })),
+            let linkUrl: string | null = null;
+            if (item.type === 'LINK') linkUrl = item.linkUrl;
+
+            return {
+              key: String(item.id),
+              title: item.title,
+              content: item.content ?? null,
+              type: item.type,
+              mediaUrl,
+              linkUrl,
+              seconds: item.display.seconds,
+              naturalSeconds: item.display.naturalSeconds,
+            };
+          }),
+        };
+      }),
     );
   }
 }
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

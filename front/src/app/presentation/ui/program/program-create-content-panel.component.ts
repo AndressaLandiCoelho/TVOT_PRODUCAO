@@ -1,5 +1,5 @@
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
-// 𓆟 Implementa o componente program-create-content-panel, incluindo o estado e as interações de sua interface. 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
+// Implementa o componente program-create-content-panel, incluindo o estado e as interações de sua interface.
 import { Component, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Publication } from '@domain/publication/publication.entity';
@@ -52,8 +52,12 @@ import { ProgramPublicationRowComponent } from './program-publication-row.compon
               [type]="publication.type"
               [mediaId]="publication.mediaId"
               [detailLabel]="scheduleSummaryFor()(publication)"
+              [moveUpDisabled]="created() || index === 0"
+              [moveDownDisabled]="created() || index === publications().length - 1"
               [removeDisabled]="created()"
               (previewRequested)="previewRequested.emit(publication)"
+              (moveUpRequested)="moveRequested.emit({ publicationId: publication.id, direction: -1 })"
+              (moveDownRequested)="moveRequested.emit({ publicationId: publication.id, direction: 1 })"
               (removeRequested)="removeRequested.emit(publication)"/>
           } @empty {
             <div class="program-create-empty empty-state">
@@ -106,5 +110,6 @@ export class ProgramCreateContentPanelComponent {
   readonly previewProgramRequested = output<void>();
   readonly previewRequested = output<Publication>();
   readonly removeRequested = output<Publication>();
+  readonly moveRequested = output<{ publicationId: number; direction: -1 | 1 }>();
 }
-// 𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟𓆝 𓆟 𓆞 𓆝 𓆟
+// ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆

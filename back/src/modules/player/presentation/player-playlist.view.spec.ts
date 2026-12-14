@@ -30,5 +30,22 @@ describe('toPlayerPlaylistItemView', () => {
     });
     expect(view).not.toHaveProperty('mediaFileId');
   });
+
+  it('uses the 4K rendition for image content', () => {
+    const item: ProgramPlaylistItem = {
+      entryId: 31,
+      publicationId: 12,
+      title: 'Aviso',
+      content: null,
+      type: 'IMAGE',
+      mediaFileId: 44,
+      linkUrl: null,
+      seconds: 15,
+      naturalSeconds: null,
+    };
+
+    expect(toPlayerPlaylistItemView(item, 'player-token').mediaUrl)
+      .toBe('/player/player-token/media/44?variant=tv4k');
+  });
 });
 // ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★ ☆ ★ ✮ ★ ☆  ☆ ★ ✮ ★ ☆☆ ★☆ ★ ✮ ★ ☆
